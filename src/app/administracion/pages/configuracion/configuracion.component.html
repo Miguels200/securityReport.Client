@@ -1,0 +1,86 @@
+<div class="config-container">
+  <mat-card class="config-card">
+    <div class="config-main-header">
+      <div class="header-texts">
+        <h2>Configuración del Sistema</h2>
+        <p class="subtitle">Personaliza el comportamiento de la aplicación</p>
+      </div>
+    </div>
+
+    <mat-card-content>
+      <form [formGroup]="configForm">
+        <section class="settings-section">
+          <h3 class="section-title">Configuración General</h3>
+
+          <div class="fields-grid">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Nombre del Sistema</mat-label>
+              <input matInput formControlName="nombreSistema">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email de Notificaciones</mat-label>
+              <input matInput type="email" formControlName="emailNotificaciones">
+            </mat-form-field>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-title">Rendimiento</h3>
+
+          <div class="fields-grid fields-grid-compact">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Intervalo de Sincronización (segundos)</mat-label>
+              <input matInput type="number" formControlName="intervaloSincronizacion">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Tamaño Máximo de Subida (MB)</mat-label>
+              <input matInput type="number" formControlName="maxUploadSize">
+            </mat-form-field>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-title">Seguridad</h3>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Tiempo de Sesión (segundos)</mat-label>
+            <input matInput type="number" formControlName="tiempoSesion">
+          </mat-form-field>
+        </section>
+
+        <section class="settings-section">
+          <h3 class="section-title">Características</h3>
+
+          <div class="toggle-group">
+            <div class="toggle-item">
+              <mat-slide-toggle formControlName="enableNotificaciones">
+                Habilitar Notificaciones
+              </mat-slide-toggle>
+              <p class="toggle-description">Permite notificaciones push en la aplicación</p>
+            </div>
+
+            <div class="toggle-item">
+              <mat-slide-toggle formControlName="enableOfflineMode">
+                Modo Offline
+              </mat-slide-toggle>
+              <p class="toggle-description">Permite usar la aplicación sin conexión a internet</p>
+            </div>
+          </div>
+        </section>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="guardarConfiguracion()">
+        <mat-icon>save</mat-icon>
+        Guardar Cambios
+      </button>
+      <button mat-stroked-button (click)="resetearConfiguracion()">
+        <mat-icon>restart_alt</mat-icon>
+        Resetear
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>

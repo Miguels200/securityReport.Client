@@ -1,0 +1,82 @@
+<div class="config-user-container">
+  <div class="page-header">
+    <h1>Mi Perfil</h1>
+    <p class="subtitle">Administra tu información personal</p>
+  </div>
+
+  <mat-card class="profile-card">
+    <mat-card-header>
+      <h2>Información Personal</h2>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="profileForm">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nombre</mat-label>
+          <input matInput formControlName="nombre" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" required>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Teléfono</mat-label>
+          <input matInput formControlName="telefono">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Departamento</mat-label>
+          <input matInput formControlName="departamento">
+        </mat-form-field>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="guardarPerfil()">
+        Guardar Cambios
+      </button>
+      <button mat-stroked-button (click)="cambiarPassword()">
+        {{ showChangePassword ? 'Ocultar Cambio de Contraseña' : 'Cambiar Contraseña' }}
+      </button>
+    </mat-card-actions>
+
+    <mat-card-content *ngIf="showChangePassword" class="password-panel">
+      <form [formGroup]="passwordForm" (ngSubmit)="guardarNuevaPassword()">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contraseña actual</mat-label>
+          <input matInput type="password" formControlName="currentPassword" required>
+          <mat-error *ngIf="passwordForm.get('currentPassword')?.invalid && passwordForm.get('currentPassword')?.touched">
+            Ingresa tu contraseña actual
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Nueva contraseña</mat-label>
+          <input matInput type="password" formControlName="newPassword" required>
+          <mat-error *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched">
+            Ingresa la nueva contraseña
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirmar nueva contraseña</mat-label>
+          <input matInput type="password" formControlName="confirmPassword" required>
+          <mat-error *ngIf="passwordForm.get('confirmPassword')?.invalid && passwordForm.get('confirmPassword')?.touched">
+            Confirma la nueva contraseña
+          </mat-error>
+        </mat-form-field>
+
+        <div class="password-actions">
+          <button mat-raised-button color="primary" type="submit" [disabled]="isChangingPassword">
+            {{ isChangingPassword ? 'Guardando...' : 'Guardar nueva contraseña' }}
+          </button>
+          <button mat-stroked-button type="button" (click)="cancelarCambioPassword()" [disabled]="isChangingPassword">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

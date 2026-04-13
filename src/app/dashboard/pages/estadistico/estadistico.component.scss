@@ -1,0 +1,138 @@
+﻿// =============================================================================
+// ESTADISTICO - MOBILE FIRST RESPONSIVE
+// =============================================================================
+
+.estadistico-container {
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr; // MÃ³vil: 1 columna
+    gap: 1rem; // MÃ³vil: gap mÃ¡s pequeÃ±o
+    margin-bottom: 1rem;
+
+    @media (min-width: 600px) {
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (min-width: 960px) {
+      grid-template-columns: 1fr 1fr; // Desktop: 2 columnas
+    }
+  }
+
+  .chart-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1rem; // MÃ³vil: padding mÃ¡s compacto
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+
+    @media (min-width: 600px) {
+      padding: 1.5rem;
+    }
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    h3 {
+      font-size: 0.9rem; // MÃ³vil: texto mÃ¡s pequeÃ±o
+      font-weight: 600;
+      color: #333;
+      margin: 0 0 0.75rem 0;
+
+      @media (min-width: 600px) {
+        font-size: 1rem;
+        margin: 0 0 1rem 0;
+      }
+    }
+
+    canvas {
+      max-height: 200px; // MÃ³vil: grÃ¡fico mÃ¡s compacto
+      width: 100%;
+
+      @media (min-width: 600px) {
+        max-height: 250px;
+      }
+
+      @media (min-width: 960px) {
+        max-height: 300px;
+      }
+    }
+
+    .placeholder {
+      min-height: 200px; // MÃ³vil
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #61707c;
+      font-size: 0.85rem;
+
+      @media (min-width: 600px) {
+        min-height: 250px;
+        font-size: 0.9rem;
+      }
+
+      @media (min-width: 960px) {
+        min-height: 300px;
+      }
+    }
+
+    &.full-width {
+      grid-column: 1 / -1; // Siempre ancho completo
+    }
+  }
+
+  .stat-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) 2fr auto;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: #444;
+  }
+
+  .stat-label {
+    font-weight: 600;
+    color: #2f2f2f;
+  }
+
+  .stat-bar {
+    width: 100%;
+    height: 8px;
+    background: #eef1f6;
+    border-radius: 999px;
+    overflow: hidden;
+
+    span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+    }
+  }
+
+  .stat-value {
+    font-weight: 600;
+    color: #1f3c88;
+    min-width: 24px;
+    text-align: right;
+  }
+
+  .loading {
+    text-align: center;
+    padding: 1.5rem; // MÃ³vil
+    color: #61707c;
+    font-size: 0.9rem;
+
+    @media (min-width: 600px) {
+      padding: 2rem;
+      font-size: 0.95rem;
+    }
+  }
+}
+
+

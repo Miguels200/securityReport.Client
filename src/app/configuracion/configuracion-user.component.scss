@@ -1,0 +1,117 @@
+﻿// Styles
+
+.config-user-container {
+  padding: 1.5rem;
+
+  .page-header {
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(135deg, #1f3c88 0%, #2f6f94 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #4f5f6b;
+      margin: 0.5rem 0 0 0;
+    }
+  }
+
+  .profile-card {
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+    mat-card-header {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #1f3c88;
+
+      h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0;
+        color: #333;
+      }
+    }
+
+    mat-card-content {
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .full-width {
+          width: 100%;
+        }
+      }
+    }
+
+    .password-panel {
+      border-top: 1px dashed #d5d9e4;
+      margin-top: 0.75rem;
+      padding-top: 1rem;
+
+      .password-actions {
+        display: flex;
+        gap: 0.5rem;
+
+        button {
+          flex: 1;
+        }
+      }
+    }
+
+    mat-card-actions {
+      display: flex;
+      gap: 0.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #cfd8d3;
+
+      button {
+        flex: 1;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .config-user-container {
+    padding: 1rem;
+
+    .page-header {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+      }
+    }
+
+    .profile-card {
+      mat-card-actions {
+        flex-direction: column;
+
+        button {
+          width: 100%;
+        }
+      }
+
+      .password-panel {
+        .password-actions {
+          flex-direction: column;
+        }
+      }
+    }
+  }
+}
+
+

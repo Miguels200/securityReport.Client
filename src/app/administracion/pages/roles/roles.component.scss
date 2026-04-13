@@ -1,0 +1,107 @@
+﻿// Styles
+
+.roles-container {
+  padding: 1.5rem;
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+
+    .role-card {
+      border-radius: 14px;
+      border: 1px solid #cfd8d3;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .role-header {
+        padding: 14px 16px;
+        background: linear-gradient(135deg, rgba(31, 60, 136, 0.07) 0%, rgba(47, 111, 148, 0.05) 100%);
+        border-bottom: 1px solid #cfd8d3;
+
+        h3 {
+          font-size: 1.35rem;
+          line-height: 1.2;
+          font-weight: 700;
+          margin: 0;
+          color: #1e2a35;
+          letter-spacing: 0.2px;
+          word-break: break-word;
+        }
+
+        .description {
+          font-size: 0.95rem;
+          color: #4f5f6b;
+          margin: 6px 0 0;
+          line-height: 1.35;
+          letter-spacing: 0;
+        }
+      }
+
+      mat-card-content {
+        padding: 14px 16px;
+
+        h4 {
+          font-size: 1.15rem;
+          font-weight: 700;
+          margin: 0 0 0.8rem;
+          color: #273746;
+          letter-spacing: 0.1px;
+        }
+
+        mat-selection-list {
+          border: 1px solid #d8e2dd;
+          border-radius: 10px;
+          background: #fbfcfb;
+
+          ::ng-deep {
+            .mat-list-base {
+              max-height: 250px;
+              overflow-y: auto;
+            }
+
+            .mat-list-item {
+              height: 44px;
+
+              .mat-list-text {
+                font-size: 15px;
+                color: #2f3e4a;
+              }
+            }
+          }
+        }
+      }
+
+      mat-card-actions {
+        padding: 12px 16px;
+        border-top: 1px solid #cfd8d3;
+        margin: 0;
+
+        button {
+          width: 100%;
+          height: 44px;
+          border-radius: 999px;
+          font-weight: 700;
+        }
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .roles-container {
+    padding: 1rem;
+
+    .roles-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+

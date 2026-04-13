@@ -1,0 +1,308 @@
+<div class="crear-reporte-container">
+  <!-- Header -->
+  <div class="header-section">
+    <h1>Nuevo Reporte de Seguridad</h1>
+    <small class="tiempo">Tiempo: {{ tiempoTranscurrido }}</small>
+    <mat-progress-bar
+      mode="determinate"
+      [value]="(stepper?.selectedIndex || 0) * 25 + 25"
+      class="progress-bar">
+    </mat-progress-bar>
+  </div>
+
+  <!-- Indicador de Conexión -->
+  <div class="connection-banner" *ngIf="!isOnline" [@fadeInOut]>
+    <mat-icon>cloud_off</mat-icon>
+    <span>Sin conexión - Los datos se guardarán localmente</span>
+  </div>
+
+  <!-- Stepper -->
+  <mat-stepper #stepper linear [disableRipple]="true" class="form-stepper">
+    <!-- PASO 1: UBICACIÓN Y ÁREA -->
+    <mat-step [stepControl]="formularioUbicacion" completed="false">
+      <ng-template matStepLabel>Ubicación</ng-template>
+
+      <div class="step-content">
+        <h3>¿Dónde ocurrió?</h3>
+
+        <form [formGroup]="formularioUbicacion">
+          <!-- Seleccionar Área -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Área de Trabajo</mat-label>
+            <mat-select formControlName="area" (change)="guardarDraft()">
+              <mat-option *ngFor="let area of areas" [value]="area.id">
+                {{ area.nombre }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>location_on</mat-icon>
+            <mat-error *ngIf="formularioUbicacion.get('area')?.hasError('required')">
+              Seleccione un área
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Ubicación específica -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Ubicación Específica</mat-label>
+            <textarea
+              matInput
+              formControlName="ubicacion"
+              placeholder="Ej: Pasillo frente a oficina 201"
+              rows="3"
+              (change)="guardarDraft()">
+            </textarea>
+            <mat-hint>Descripción clara del lugar</mat-hint>
+            <mat-error>Debe especificar la ubicación</mat-error>
+          </mat-form-field>
+
+          <!-- Coordenadas GPS (Opcional) -->
+          <div class="optional-section">
+            <button
+              mat-plain-button
+              type="button"
+              class="add-button"
+              (click)="agregarUbicacionGps()"
+              [disabled]="isGettingGps">
+              <mat-icon>gps_fixed</mat-icon>
+              <span>{{ isGettingGps ? 'Obteniendo ubicación...' : 'Agregar ubicación GPS' }}</span>
+            </button>
+
+            <p class="gps-value" *ngIf="formularioUbicacion.get('coordenadas')?.value as coordenadas">
+              Coordenadas: {{ coordenadas }}
+            </p>
+          </div>
+        </form>
+
+        <!-- Botones de navegación -->
+        <div class="step-actions">
+          <button mat-stroked-button (click)="cancelar()" class="cancel-btn">
+            Cancelar
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="siguientePaso()"
+            [disabled]="!validarPaso(0)">
+            Siguiente
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- PASO 2: CONDICIÓN / ACTO INSEGURO -->
+    <mat-step [stepControl]="formularioCondicion">
+      <ng-template matStepLabel>Condición</ng-template>
+
+      <div class="step-content">
+        <h3>¿Qué incidente o condición insegura detectó?</h3>
+
+        <form [formGroup]="formularioCondicion">
+          <!-- Tipo de Reporte -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Tipo de Reporte</mat-label>
+            <mat-select formControlName="tipoReporte" (selectionChange)="guardarDraft()">
+              <mat-option *ngFor="let tipo of tiposReporte" [value]="tipo.id">
+                {{ tipo.nombre }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>category</mat-icon>
+            <mat-error>Seleccione el tipo de reporte</mat-error>
+          </mat-form-field>
+
+          <!-- Seleccionar Condición -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Tipo de Condición/Acto</mat-label>
+            <mat-select formControlName="condicion" (change)="guardarDraft()">
+              <mat-option *ngFor="let cond of condiciones" [value]="cond.id">
+                {{ cond.nombre }}
+              </mat-option>
+            </mat-select>
+            <mat-icon matSuffix>warning</mat-icon>
+            <mat-error>Seleccione una condición</mat-error>
+          </mat-form-field>
+
+          <!-- Nivel de Riesgo -->
+          <p class="label-riesgo">Nivel de Riesgo Identificado:</p>
+          <div class="risk-selector">
+            <mat-radio-group formControlName="nivelRiesgo" (change)="guardarDraft()">
+              <mat-radio-button value="BAJO" class="radio-bajo">
+                <span class="risk-badge bajo">BAJO</span>
+              </mat-radio-button>
+              <mat-radio-button value="MEDIO" class="radio-medio">
+                <span class="risk-badge medio">MEDIO</span>
+              </mat-radio-button>
+              <mat-radio-button value="ALTO" class="radio-alto">
+                <span class="risk-badge alto">ALTO</span>
+              </mat-radio-button>
+              <mat-radio-button value="CRÍTICO" class="radio-critico">
+                <span class="risk-badge critico">CRÍTICO</span>
+              </mat-radio-button>
+            </mat-radio-group>
+          </div>
+
+          <!-- Descripción de la Condición -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Descripción</mat-label>
+            <textarea
+              matInput
+              formControlName="descripcion"
+              placeholder="Describa detalladamente lo que observó"
+              rows="4"
+              (change)="guardarDraft()">
+            </textarea>
+            <mat-hint>Mínimo 10 caracteres</mat-hint>
+            <mat-error>Proporcione una descripción adecuada</mat-error>
+          </mat-form-field>
+        </form>
+
+        <!-- Botones de navegación -->
+        <div class="step-actions">
+          <button mat-stroked-button (click)="pasoAnterior()">
+            <mat-icon>arrow_back</mat-icon>
+            Anterior
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="siguientePaso()"
+            [disabled]="!validarPaso(1)">
+            Siguiente
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- PASO 3: DETALLES ADICIONALES -->
+    <mat-step [stepControl]="formularioDetalles">
+      <ng-template matStepLabel>Detalles</ng-template>
+
+      <div class="step-content">
+        <h3>Información Adicional</h3>
+
+        <form [formGroup]="formularioDetalles">
+          <!-- Título del Reporte -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Título del Reporte</mat-label>
+            <input
+              matInput
+              formControlName="titulo"
+              placeholder="Resumen breve del problema"
+              (change)="guardarDraft()">
+            <mat-icon matSuffix>title</mat-icon>
+            <mat-error>El título es requerido (mínimo 5 caracteres)</mat-error>
+          </mat-form-field>
+
+          <!-- Observaciones -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Observaciones Adicionales (Opcional)</mat-label>
+            <textarea
+              matInput
+              formControlName="observaciones"
+              placeholder="Información que considere relevante"
+              rows="3"
+              (change)="guardarDraft()">
+            </textarea>
+          </mat-form-field>
+
+          <!-- Personas Afectadas -->
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Personas Afectadas</mat-label>
+            <mat-select formControlName="personasAfectadas" (change)="guardarDraft()">
+              <mat-option *ngFor="let n of [1,2,3,4,5,6,7,8,9,10]" [value]="n">
+                {{ n }}
+              </mat-option>
+              <mat-option [value]="11">Más de 10</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Tiene Testigo -->
+          <mat-checkbox
+            formControlName="tieneTestigo"
+            (change)="guardarDraft()"
+            class="half-width-checkbox">
+            Hay testigos de lo ocurrido
+          </mat-checkbox>
+        </form>
+
+        <!-- Botones de navegación -->
+        <div class="step-actions">
+          <button mat-stroked-button (click)="pasoAnterior()">
+            <mat-icon>arrow_back</mat-icon>
+            Anterior
+          </button>
+          <button
+            mat-raised-button
+            color="primary"
+            (click)="siguientePaso()"
+            [disabled]="!validarPaso(2)">
+            Siguiente
+            <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+
+    <!-- PASO 4: EVIDENCIAS (OPCIONAL) -->
+    <mat-step>
+      <ng-template matStepLabel>Evidencias</ng-template>
+
+      <div class="step-content">
+        <h3>Adjuntar Evidencias (Opcional)</h3>
+        <p class="hint">Fotos o documentos que respalden el reporte</p>
+
+        <div class="upload-section">
+          <!-- Drag & Drop o Click para subir -->
+          <div class="drop-zone" (click)="fileInput.click()">
+            <mat-icon>cloud_upload</mat-icon>
+            <p>Haga clic o arrastre archivos aquí</p>
+            <small>Máximo 3 archivos, 5MB cada uno</small>
+          </div>
+
+          <input
+            #fileInput
+            type="file"
+            multiple
+            accept="image/*,.pdf,.doc,.docx"
+            (change)="onArchivoSeleccionado($event)"
+            style="display: none;">
+
+          <!-- Lista de archivos seleccionados -->
+          <div class="files-list" *ngIf="archivosSeleccionados.length > 0">
+            <h4>Archivos Seleccionados:</h4>
+            <mat-list>
+              <mat-list-item *ngFor="let archivo of archivosSeleccionados; let i = index">
+                <mat-icon matListItemIcon>description</mat-icon>
+                <div matListItemTitle>{{ archivo.name }}</div>
+                <div matListItemLine>{{ (archivo.size / 1024).toFixed(1) }} KB</div>
+                <button mat-icon-button matListItemMeta (click)="eliminarArchivo(i)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </div>
+
+        <!-- Botones de navegación y envío -->
+        <div class="step-actions">
+          <button mat-stroked-button (click)="pasoAnterior()">
+            <mat-icon>arrow_back</mat-icon>
+            Anterior
+          </button>
+          <button
+            mat-raised-button
+            color="accent"
+            (click)="enviarReporte()"
+            [disabled]="isLoading">
+            <mat-spinner diameter="20" *ngIf="isLoading"></mat-spinner>
+            <span *ngIf="!isLoading">
+              <mat-icon>send</mat-icon>
+              Enviar Reporte
+            </span>
+            <span *ngIf="isLoading">Enviando...</span>
+          </button>
+        </div>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</div>

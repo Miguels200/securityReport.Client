@@ -1,0 +1,23 @@
+<div class="kpis-grid responsive-grid">
+  <mat-card *ngFor="let kpi of kpis" class="kpi-card" [ngClass]="kpi.color">
+    <mat-card-content>
+      <div class="icon">
+        <mat-icon>{{ kpi.icon }}</mat-icon>
+      </div>
+      <div class="metric">
+        <h3 class="value">
+          {{ getValue(kpi.field) }}
+        </h3>
+        <p class="label">{{ kpi.title }}</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<!-- Loading State -->
+@if (!estadisticas) {
+  <div class="loading">
+    <mat-spinner diameter="40"></mat-spinner>
+    <p>Cargando indicadores...</p>
+  </div>
+}

@@ -1,0 +1,623 @@
+// Include theming for Angular Material with `mat.theme()`.
+@use '@angular/material' as mat;
+
+// ============================================================================
+// VARIABLES
+// ============================================================================
+$primary-gradient: linear-gradient(135deg, #1f3c88 0%, #2f6f94 100%);
+$secondary-gradient: linear-gradient(135deg, #6e8d73 0%, #8ea28f 100%);
+
+// Semantic Colors
+$color-success: #4f8a5b;
+$color-warning: #d0a24b;
+$color-danger: #b7474f;
+$color-error: #8b3b63;
+
+// Spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-xxl: 3rem;
+
+// Breakpoints
+$breakpoint-xs: 0px;
+$breakpoint-sm: 600px;
+$breakpoint-md: 960px;
+$breakpoint-lg: 1280px;
+$breakpoint-xl: 1920px;
+
+// ============================================================================
+// THEME
+// ============================================================================
+html {
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$blue-palette,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+}
+
+:root {
+  --flora-primary: #1f3c88;
+  --flora-primary-strong: #17306f;
+  --flora-secondary: #2f6f94;
+  --flora-accent: #6e8d73;
+  --flora-accent-soft: #dbe6dd;
+  --flora-surface: #f4f5f2;
+  --flora-surface-alt: #e7ece8;
+  --flora-text: #1e2a35;
+  --flora-muted: #61707c;
+  --flora-border: #cfd8d3;
+}
+
+body.high-contrast-ui {
+  --flora-primary: #0f2b73;
+  --flora-primary-strong: #081d54;
+  --flora-secondary: #1f587d;
+  --flora-accent: #4a6f52;
+  --flora-accent-soft: #d3dfd6;
+  --flora-surface: #eef2ee;
+  --flora-surface-alt: #dde7df;
+  --flora-text: #0f1720;
+  --flora-muted: #364a58;
+  --flora-border: #95a7b2;
+}
+
+// ============================================================================
+// BASE STYLES
+// ============================================================================
+html {
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--flora-surface);
+  color: var(--flora-text);
+  font: var(--mat-sys-body-medium);
+  overflow-x: hidden;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', 'Helvetica Neue', sans-serif;
+  line-height: 1.5;
+}
+
+body.app-shell-mode {
+  overflow: hidden;
+}
+
+/* Page root containers should never be pushed down */
+body.app-shell-mode .dashboard-container,
+body.app-shell-mode .historial-container,
+body.app-shell-mode .admin-container,
+body.app-shell-mode .config-user-container,
+body.app-shell-mode .crear-reporte-container,
+body.app-shell-mode .detalle-container {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+body.high-contrast-ui {
+  .mat-mdc-card {
+    border-width: 2px;
+    border-color: var(--flora-border);
+  }
+
+  .mat-mdc-form-field {
+    --mdc-outlined-text-field-outline-color: #607888;
+    --mdc-outlined-text-field-hover-outline-color: #355367;
+    --mdc-outlined-text-field-focus-outline-color: var(--flora-primary);
+  }
+
+  .mat-mdc-button,
+  .mat-mdc-raised-button,
+  .mat-mdc-unelevated-button,
+  .mat-mdc-stroked-button,
+  .mat-mdc-icon-button {
+    &:focus-visible {
+      outline: 3px solid var(--flora-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// ============================================================================
+// TYPOGRAPHY
+// ============================================================================
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 3rem;
+}
+
+h2 {
+  font-size: 2rem;
+  line-height: 2.5rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--flora-primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--flora-secondary);
+  }
+}
+
+// ============================================================================
+// UTILITY CLASSES
+// ============================================================================
+// Display Utilities
+.d-flex {
+  display: flex;
+}
+
+.d-grid {
+  display: grid;
+}
+
+.d-block {
+  display: block;
+}
+
+.d-inline-block {
+  display: inline-block;
+}
+
+.d-none {
+  display: none !important;
+}
+
+.d-none-mobile {
+  @media (max-width: $breakpoint-sm) {
+    display: none !important;
+  }
+}
+
+.d-none-desktop {
+  @media (min-width: $breakpoint-md) {
+    display: none !important;
+  }
+}
+
+// Flexbox Utilities
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.gap-xs {
+  gap: $spacing-xs;
+}
+
+.gap-sm {
+  gap: $spacing-sm;
+}
+
+.gap-md {
+  gap: $spacing-md;
+}
+
+.gap-lg {
+  gap: $spacing-lg;
+}
+
+// Margin Utilities
+.m-0 { margin: 0; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+
+.mt-xs { margin-top: $spacing-xs; }
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+
+.mb-xs { margin-bottom: $spacing-xs; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+
+.mx-xs { margin-left: $spacing-xs; margin-right: $spacing-xs; }
+.mx-sm { margin-left: $spacing-sm; margin-right: $spacing-sm; }
+.mx-md { margin-left: $spacing-md; margin-right: $spacing-md; }
+.mx-lg { margin-left: $spacing-lg; margin-right: $spacing-lg; }
+
+.my-xs { margin-top: $spacing-xs; margin-bottom: $spacing-xs; }
+.my-sm { margin-top: $spacing-sm; margin-bottom: $spacing-sm; }
+.my-md { margin-top: $spacing-md; margin-bottom: $spacing-md; }
+.my-lg { margin-top: $spacing-lg; margin-bottom: $spacing-lg; }
+
+// Padding Utilities
+.p-0 { padding: 0; }
+
+.pt-xs { padding-top: $spacing-xs; }
+.pt-sm { padding-top: $spacing-sm; }
+.pt-md { padding-top: $spacing-md; }
+.pt-lg { padding-top: $spacing-lg; }
+
+.pb-xs { padding-bottom: $spacing-xs; }
+.pb-sm { padding-bottom: $spacing-sm; }
+.pb-md { padding-bottom: $spacing-md; }
+.pb-lg { padding-bottom: $spacing-lg; }
+
+.px-xs { padding-left: $spacing-xs; padding-right: $spacing-xs; }
+.px-sm { padding-left: $spacing-sm; padding-right: $spacing-sm; }
+.px-md { padding-left: $spacing-md; padding-right: $spacing-md; }
+.px-lg { padding-left: $spacing-lg; padding-right: $spacing-lg; }
+
+.py-xs { padding-top: $spacing-xs; padding-bottom: $spacing-xs; }
+.py-sm { padding-top: $spacing-sm; padding-bottom: $spacing-sm; }
+.py-md { padding-top: $spacing-md; padding-bottom: $spacing-md; }
+.py-lg { padding-top: $spacing-lg; padding-bottom: $spacing-lg; }
+
+// Text Utilities
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+
+.text-nowrap { white-space: nowrap; }
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-bold { font-weight: 600; }
+.text-regular { font-weight: 400; }
+.text-light { font-weight: 300; }
+
+.text-xs { font-size: 0.75rem; }
+.text-sm { font-size: 0.875rem; }
+.text-base { font-size: 1rem; }
+.text-lg { font-size: 1.125rem; }
+.text-xl { font-size: 1.25rem; }
+
+.text-muted { color: var(--flora-muted); }
+.text-success { color: $color-success; }
+.text-warning { color: $color-warning; }
+.text-danger { color: $color-danger; }
+.text-error { color: $color-error; }
+
+/* Global Material polish with flora blues palette */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-unelevated-button.mat-primary {
+  --mdc-filled-button-container-color: var(--flora-primary);
+  --mdc-filled-button-label-text-color: #ffffff;
+}
+
+.mat-mdc-raised-button.mat-primary:hover,
+.mat-mdc-unelevated-button.mat-primary:hover {
+  --mdc-filled-button-container-color: var(--flora-primary-strong);
+}
+
+.mat-toolbar {
+  background: $primary-gradient !important;
+  color: #ffffff !important;
+}
+
+.mat-mdc-card {
+  border: 1px solid var(--flora-border);
+  background: #ffffff;
+}
+
+// Width & Height
+.w-100 { width: 100%; }
+.w-50 { width: 50%; }
+.h-100 { height: 100%; }
+.min-h-screen { min-height: 100vh; }
+
+// Opacity
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+
+// Border Radius
+.rounded-none { border-radius: 0; }
+.rounded-sm { border-radius: 4px; }
+.rounded { border-radius: 8px; }
+.rounded-md { border-radius: 12px; }
+.rounded-lg { border-radius: 16px; }
+.rounded-full { border-radius: 9999px; }
+
+// Shadow
+.shadow-none { box-shadow: none; }
+.shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+.shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); }
+.shadow-md { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+.shadow-lg { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12); }
+
+// ============================================================================
+// ANIMATIONS
+// ============================================================================
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animation-slide-down {
+  animation: slideInDown 0.3s ease;
+}
+
+.animation-slide-up {
+  animation: slideInUp 0.3s ease;
+}
+
+.animation-fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+// ============================================================================
+// MATERIAL OVERRIDES
+// ============================================================================
+.mat-mdc-card {
+  border-radius: 12px;
+}
+
+.mat-mdc-button:not([disabled]) {
+  transition: all 0.2s ease;
+}
+
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+// ============================================================================
+// RESPONSIVE UTILITIES
+// ============================================================================
+@media (max-width: $breakpoint-sm) {
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+}
+
+@media (max-width: $breakpoint-xs) {
+  h1 { font-size: 1.5rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1rem; }
+}
+
+// ============================================================================
+// SIDENAV LAYOUT FIXES
+// ============================================================================
+.mat-drawer-container {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: block;
+  height: 100%;
+
+  &.mat-drawer-container-has-open {
+    overflow: hidden;
+  }
+}
+
+.mat-drawer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  outline: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.mat-drawer-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+}
+
+// Evitar scroll horizontal global
+* {
+  box-sizing: border-box;
+}
+
+// ============================================================================
+// RESPONSIVE GRID UTILITIES - MOBILE FIRST
+// ============================================================================
+
+// Grid responsive para cards y componentes
+.responsive-grid {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+
+  // Móvil: 1 columna
+  grid-template-columns: 1fr;
+
+  // Tablet: 2 columnas
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  // Desktop: 3 columnas
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  // Desktop grande: 4 columnas
+  @media (min-width: $breakpoint-lg) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+}
+
+// Grid 2 columnas responsive
+.responsive-grid-2 {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  grid-template-columns: 1fr;
+
+  @media (min-width: $breakpoint-sm) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+// Cards con altura mínima adaptativa
+mat-card, .mat-mdc-card {
+  width: 100%;
+  min-height: auto;
+
+  @media (min-width: $breakpoint-sm) {
+    min-height: 200px;
+  }
+}
+
+// Tablas responsive
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+
+  table {
+    min-width: 100%;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+// Formularios responsive
+.form-responsive {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .form-full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+// Padding adaptativo
+.container-responsive {
+  padding: 0.75rem;
+
+  @media (min-width: $breakpoint-sm) {
+    padding: 1rem;
+  }
+
+  @media (min-width: $breakpoint-md) {
+    padding: 1.5rem;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 2rem;
+  }
+}
+
+// Targets táctiles grandes en móvil
+@media (max-width: $breakpoint-sm) {
+  button, a, [role="button"], mat-icon {
+    min-width: 44px;
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+}
+
+// Ocultar/mostrar por breakpoint
+.hide-mobile {
+  @media (max-width: $breakpoint-sm) {
+    display: none !important;
+  }
+}
+
+.hide-tablet {
+  @media (min-width: $breakpoint-sm) and (max-width: $breakpoint-md) {
+    display: none !important;
+  }
+}
+
+.hide-desktop {
+  @media (min-width: $breakpoint-md) {
+    display: none !important;
+  }
+}
+
+.show-mobile {
+  display: block;
+  @media (min-width: $breakpoint-sm) {
+    display: none !important;
+  }
+}

@@ -1,0 +1,85 @@
+﻿// Styles
+
+.admin-container {
+  .page-header {
+    margin-bottom: 2rem;
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(135deg, #1f3c88 0%, #2f6f94 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #4f5f6b;
+      margin: 0.5rem 0 0 0;
+      line-height: 1.35;
+    }
+  }
+
+  .admin-tabs {
+    border: 1px solid #cfd8d3;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(18, 43, 65, 0.08);
+    background: #ffffff;
+    overflow: hidden;
+
+    ::ng-deep {
+      .mat-mdc-tab-labels {
+        margin-bottom: 1rem;
+        border-bottom: 1px solid #cfd8d3;
+        background: linear-gradient(135deg, rgba(31, 60, 136, 0.07) 0%, rgba(47, 111, 148, 0.05) 100%);
+      }
+
+      .mdc-tab__text-label {
+        font-weight: 700;
+      }
+
+      .mat-mdc-tab {
+        .mdc-tab__ripple {
+          display: none;
+        }
+      }
+
+      .mat-mdc-tab-body-content {
+        padding: 1.2rem;
+      }
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .admin-container {
+    .page-header {
+      h1 {
+        font-size: 1.5rem;
+      }
+
+      .subtitle {
+        font-size: 0.85rem;
+      }
+    }
+
+    .admin-tabs {
+      ::ng-deep {
+        .mat-mdc-tab-labels {
+          display: flex;
+          overflow-x: auto;
+
+          .mat-mdc-tab {
+            flex-shrink: 0;
+            min-width: 150px;
+          }
+        }
+      }
+    }
+  }
+}
+
+

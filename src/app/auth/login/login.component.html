@@ -1,0 +1,136 @@
+<div class="login-container">
+  <!-- Tarjeta de Login -->
+  <div class="login-card">
+    <!-- Logo Circular -->
+    <div class="logo-circle">
+      <div class="logo-inner">
+        <mat-icon class="lock-icon">lock</mat-icon>
+      </div>
+    </div>
+
+    <!-- Título -->
+    <h1 class="sign-in-title">INICIAR SESIÓN</h1>
+    <p class="sign-in-subtitle">Ingresa tus credenciales para acceder al sistema</p>
+
+    <!-- Credenciales de Prueba -->
+    <!-- <div class="test-credentials">
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            <mat-icon>vpn_key</mat-icon>
+            Test Credentials
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <div class="credentials-list">
+          <div class="credential-item">
+            <strong>Admin:</strong>
+            <div class="credential-info">
+              <span>admin@empresa.com</span>
+              <span class="divider">/</span>
+              <span>admin123</span>
+            </div>
+          </div>
+          <div class="credential-item">
+            <strong>Supervisor:</strong>
+            <div class="credential-info">
+              <span>supervisor@empresa.com</span>
+              <span class="divider">/</span>
+              <span>super123</span>
+            </div>
+          </div>
+          <div class="credential-item">
+            <strong>Worker:</strong>
+            <div class="credential-info">
+              <span>operario@empresa.com</span>
+              <span class="divider">/</span>
+              <span>oper123</span>
+            </div>
+          </div>
+          <div class="credential-item">
+            <strong>SST Manager:</strong>
+            <div class="credential-info">
+              <span>sst@empresa.com</span>
+              <span class="divider">/</span>
+              <span>sst123</span>
+            </div>
+          </div>
+        </div>
+      </mat-expansion-panel>
+    </div> -->
+
+    <!-- Formulario -->
+    <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <!-- Correo -->
+      <div class="form-group">
+        <label for="username">Correo electrónico</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="email"
+          placeholder="*"
+          autocomplete="email"
+          class="form-input"
+        />
+        <div class="input-underline"></div>
+        <span class="error-message" *ngIf="hasError('email', 'required') || hasError('email', 'email')">
+          {{ hasError('email', 'required') ? 'El correo es obligatorio' : 'Ingresa un correo válido' }}
+        </span>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <div class="password-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="*"
+            autocomplete="current-password"
+            class="form-input"
+          />
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePasswordVisibility()"
+            aria-label="Mostrar u ocultar contraseña"
+          >
+            <mat-icon>{{ showPassword ? "visibility" : "visibility_off" }}</mat-icon>
+          </button>
+        </div>
+        <div class="input-underline"></div>
+        <span class="error-message" *ngIf="hasError('password', 'required')">
+          La contraseña es obligatoria
+        </span>
+      </div>
+
+      <!-- Botón Sign In -->
+      <button
+        type="submit"
+        class="sign-in-button"
+        [disabled]="isLoading || loginForm.invalid"
+      >
+        <span *ngIf="!isLoading">INGRESAR</span>
+        <span *ngIf="isLoading">INGRESANDO...</span>
+        <mat-icon class="arrow-icon" *ngIf="!isLoading">arrow_forward</mat-icon>
+        <mat-spinner diameter="16" *ngIf="isLoading" class="spinner"></mat-spinner>
+      </button>
+
+      <!-- Forgot Password -->
+      <div class="forgot-password-wrapper">
+        <span class="forgot-text">¿Olvidaste tu contraseña? </span>
+        <button
+          type="button"
+          class="forgot-link"
+          (click)="navigateToReset()"
+          [disabled]="isLoading"
+        >
+          Haz clic aquí
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Network Status -->
+  <app-network-status class="network-indicator"></app-network-status>
+</div>

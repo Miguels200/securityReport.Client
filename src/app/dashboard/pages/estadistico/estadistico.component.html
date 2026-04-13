@@ -1,0 +1,52 @@
+<div class="estadistico-container">
+  <div class="charts-grid">
+    <!-- Gráfico de Estado -->
+    @if (estadoData.length > 0) {
+      <div class="chart-card">
+        <h3>Distribución por Estado</h3>
+        <div class="stat-list">
+          @for (item of estadoData; track item.label; let i = $index) {
+            <div class="stat-row">
+              <div class="stat-label">{{ item.label }}</div>
+              <div class="stat-bar">
+                <span
+                  [style.width.%]="item.porcentaje || item.valor"
+                  [style.background]="getEstadoColor(item.label)">
+                </span>
+              </div>
+              <div class="stat-value" [style.color]="getEstadoColor(item.label)">{{ item.valor }}</div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <!-- Gráfico por Área (ancho completo) -->
+  @if (areaData.length > 0) {
+    <div class="chart-card full-width">
+      <h3>Reportes por Área</h3>
+      <div class="stat-list">
+        @for (item of areaData; track item.label; let i = $index) {
+          <div class="stat-row">
+            <div class="stat-label">{{ item.label }}</div>
+            <div class="stat-bar">
+              <span
+                [style.width.%]="item.porcentaje || item.valor"
+                [style.background]="getAreaColor(i)">
+              </span>
+            </div>
+            <div class="stat-value" [style.color]="getAreaColor(i)">{{ item.valor }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Loading -->
+  @if (isLoading) {
+    <div class="loading">
+      <p>Cargando gráficos...</p>
+    </div>
+  }
+</div>

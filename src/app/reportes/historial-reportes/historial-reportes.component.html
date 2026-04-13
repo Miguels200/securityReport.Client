@@ -1,0 +1,177 @@
+<div class="historial-container">
+  <!-- Header -->
+  <div class="header-section">
+    <h1>Historial de Reportes</h1>
+    <button mat-raised-button color="primary" (click)="crearNuevo()" class="btn-crear">
+      <mat-icon>add</mat-icon>
+      <span>Nuevo Reporte</span>
+    </button>
+  </div>
+
+  <!-- Indicador Reportes Pendientes -->
+  <mat-card *ngIf="reportesPendientesSincronizacion > 0" class="pending-sync-card">
+    <mat-card-content>
+      <mat-icon class="pending-icon">cloud_upload</mat-icon>
+      <span>{{ reportesPendientesSincronizacion }} reporte(s) pendiente(s) de sincronización</span>
+      <button
+        mat-icon-button
+        class="delete-pending-btn"
+        color="warn"
+        matTooltip="Eliminar pendientes"
+        aria-label="Eliminar reportes pendientes"
+        (click)="eliminarPendientesSincronizacion()">
+        <mat-icon>delete</mat-icon>
+      </button>
+      <span *ngIf="!isOnline" class="offline-note">(Sin conexión)</span>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Filtros -->
+  <mat-card class="filters-card">
+    <mat-card-header>
+      <h3>Filtrar Reportes</h3>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="filtroForm" (ngSubmit)="aplicarFiltros()" class="filter-form">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Buscar por título o descripción</mat-label>
+          <input matInput formControlName="busqueda" placeholder="Buscar...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Estado</mat-label>
+          <mat-select formControlName="estado">
+            <mat-option value="">Todos</mat-option>
+            <mat-option *ngFor="let estado of estadoOptions" [value]="estado">
+              {{ estado }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Fecha Inicio</mat-label>
+          <input matInput [matDatepicker]="pickerInicio" formControlName="fechaInicio">
+          <mat-datepicker-toggle matSuffix [for]="pickerInicio"></mat-datepicker-toggle>
+          <mat-datepicker #pickerInicio></mat-datepicker>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Fecha Fin</mat-label>
+          <input matInput [matDatepicker]="pickerFin" formControlName="fechaFin">
+          <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+          <mat-datepicker #pickerFin></mat-datepicker>
+        </mat-form-field>
+
+        <div class="filter-actions">
+          <button type="submit" mat-raised-button color="primary">
+            <mat-icon>filter_list</mat-icon>
+            Aplicar Filtros
+          </button>
+          <button type="button" mat-stroked-button (click)="limpiarFiltros()">
+            <mat-icon>clear</mat-icon>
+            Limpiar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Tabla de Reportes -->
+  <mat-card class="table-card">
+    <mat-card-header *ngIf="isLoading" class="loading-header">
+      <mat-spinner diameter="40"></mat-spinner>
+      <span>Cargando reportes...</span>
+    </mat-card-header>
+
+    <mat-card-content *ngIf="!isLoading">
+      <!-- Lista de reportes -->
+      <div class="reporte-list">
+        <div
+          class="reporte-row"
+          *ngFor="let element of dataSource.connect() | async"
+          (click)="verDetalle(element)">
+
+          <!-- Franja lateral de color según tipo -->
+          <div class="tipo-stripe" [ngClass]="getTipoClass(element.tipoReporte?.nombre)"></div>
+
+          <!-- Contenido principal -->
+          <div class="row-body">
+            <!-- Fila superior: título + autor + fecha -->
+            <div class="row-top">
+              <span class="row-titulo">{{ element.titulo }}</span>
+              <span class="row-meta">
+                <mat-icon>person</mat-icon>
+                {{ element.reportadoPor.nombre }}
+              </span>
+              <span class="row-fecha">{{ element.fechaReporte | date: 'dd/MM/yy, HH:mm' }}</span>
+            </div>
+
+            <!-- Fila inferior: badges -->
+            <div class="row-badges">
+              <!-- Tipo -->
+              <span *ngIf="element.tipoReporte" class="pill tipo-pill" [ngClass]="getTipoClass(element.tipoReporte.nombre)">
+                <mat-icon>{{ getTipoIcon(element.tipoReporte.nombre) }}</mat-icon>
+                {{ element.tipoReporte.nombre }}
+              </span>
+
+              <!-- Estado -->
+              <span class="pill estado-pill" [ngClass]="getEstadoClass(element.estado)">
+                <mat-icon>{{ getEstadoIcon(element.estado) }}</mat-icon>
+                {{ getEstadoLabel(element.estado) }}
+              </span>
+
+              <!-- Riesgo -->
+              <span class="pill riesgo-pill" [ngClass]="getRiesgoClass(element.nivelRiesgo)">
+                <mat-icon>{{ getRiesgoIcon(element.nivelRiesgo) }}</mat-icon>
+                {{ getRiesgoLabel(element.nivelRiesgo) }}
+              </span>
+
+              <!-- Área -->
+              <span class="pill area-pill-sm">
+                <mat-icon>location_on</mat-icon>
+                {{ getAreaNombre(element) }}
+              </span>
+
+              <span class="pill witness-pill" *ngIf="element.tieneTestigos">
+                <mat-icon>visibility</mat-icon>
+                Con testigos
+              </span>
+
+              <span class="pill plan-pill" *ngIf="element.tienePlanAccion">
+                <mat-icon>assignment_turned_in</mat-icon>
+                Plan IA
+              </span>
+            </div>
+          </div>
+
+          <!-- Acción -->
+          <button
+            mat-icon-button
+            matTooltip="Ver Detalle"
+            color="primary"
+            (click)="verDetalle(element); $event.stopPropagation()">
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paginador -->
+      <mat-paginator
+        [pageSizeOptions]="[5, 10, 25, 50, 100]"
+        showFirstLastButtons>
+      </mat-paginator>
+    </mat-card-content>
+
+    <!-- Sin Reportes -->
+    <mat-card-content *ngIf="!isLoading && reportes.length === 0" class="empty-state">
+      <mat-icon class="empty-state-icon">assignment</mat-icon>
+      <h3>No hay reportes</h3>
+      <p>Comience creando su primer reporte de seguridad</p>
+      <button mat-raised-button color="primary" (click)="crearNuevo()">
+        <mat-icon>add</mat-icon>
+        Crear Reporte
+      </button>
+    </mat-card-content>
+  </mat-card>
+</div>

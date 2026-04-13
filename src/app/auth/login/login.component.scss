@@ -1,0 +1,490 @@
+﻿// Variables de diseÃ±o
+$gradient-start: #1f3c88;
+$gradient-end: #6e8d73;
+$card-bg: rgba(255, 255, 255, 0.95);
+$text-primary: #1a1a1a;
+$text-secondary: #4f5f6b;
+$input-border: #b8c4ccddd;
+$button-gradient-start: #1f3c88;
+$button-gradient-end: #6e8d73;
+$link-color: #1f3c88;
+$error-color: #f43f5e;
+
+// Breakpoints
+$mobile: 0;
+$tablet: 600px;
+$desktop: 960px;
+
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, $gradient-start 0%, $gradient-end 100%);
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  // Efecto de fondo adicional
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: float 20s ease-in-out infinite;
+  }
+
+  @media (min-width: $tablet) {
+    padding: 40px;
+  }
+}
+
+// AnimaciÃ³n de fondo
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-10%, -10%);
+  }
+}
+
+// Tarjeta de Login
+.login-card {
+  background: $card-bg;
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+  padding: 60px 40px 50px;
+  max-width: 450px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  animation: slideInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: center;
+
+  @media (max-width: $tablet) {
+    padding: 50px 30px 40px;
+    max-width: 100%;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Logo Circular
+.logo-circle {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 30px;
+  position: relative;
+
+  .logo-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, $button-gradient-start 0%, $button-gradient-end 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px rgba(47, 111, 148, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+
+    .lock-icon {
+      color: white;
+      font-size: 36px;
+      width: 36px;
+      height: 36px;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 30px rgba(47, 111, 148, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(47, 111, 148, 0.4);
+  }
+}
+
+// TÃ­tulo
+.sign-in-title {
+  font-size: 32px;
+  font-weight: 600;
+  color: $text-primary;
+  margin: 0 0 10px 0;
+  letter-spacing: 1px;
+
+  @media (max-width: $tablet) {
+    font-size: 28px;
+  }
+}
+
+.sign-in-subtitle {
+  font-size: 13px;
+  color: $text-secondary;
+  line-height: 1.6;
+  margin: 0 0 40px 0;
+  opacity: 0.8;
+
+  @media (max-width: $tablet) {
+    font-size: 12px;
+    margin-bottom: 30px;
+  }
+}
+
+// Formulario
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.form-group {
+  position: relative;
+  text-align: left;
+
+  label {
+    display: block;
+    font-size: 14px;
+    color: $text-secondary;
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid $input-border;
+    background: transparent;
+    font-size: 15px;
+    color: $text-primary;
+    transition: all 0.3s ease;
+    outline: none;
+
+    &::placeholder {
+      color: rgba(0, 0, 0, 0.3);
+    }
+
+    &:focus {
+      border-bottom-color: $button-gradient-start;
+
+      & + .input-underline {
+        transform: scaleX(1);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .input-underline {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, $button-gradient-start 0%, $button-gradient-end 100%);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+
+  .error-message {
+    display: block;
+    font-size: 12px;
+    color: $error-color;
+    margin-top: 6px;
+    min-height: 18px;
+  }
+}
+
+// Password Wrapper
+.password-wrapper {
+  position: relative;
+
+  .form-input {
+    padding-right: 40px;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $text-secondary;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $button-gradient-start;
+    }
+
+    mat-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+// BotÃ³n Sign In
+.sign-in-button {
+  background: linear-gradient(90deg, $button-gradient-start 0%, $button-gradient-end 100%);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 20px rgba(47, 111, 148, 0.3);
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(47, 111, 148, 0.4);
+
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+
+  .arrow-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .spinner {
+    ::ng-deep circle {
+      stroke: white !important;
+    }
+  }
+}
+
+// Forgot Password
+.forgot-password-wrapper {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 13px;
+
+  .forgot-text {
+    color: $text-secondary;
+  }
+
+  .forgot-link {
+    color: $link-color;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    padding: 0;
+
+    &:hover:not(:disabled) {
+      text-decoration: underline;
+      color: darken($link-color, 10%);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Network Indicator
+.network-indicator {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+// Animaciones adicionales
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+// Credenciales de Prueba
+.test-credentials {
+  margin-bottom: 30px;
+
+  mat-expansion-panel {
+    box-shadow: none;
+    border: 1px solid rgba(47, 111, 148, 0.3);
+    border-radius: 12px !important;
+    overflow: hidden;
+    background: rgba(47, 111, 148, 0.05);
+
+    &::before {
+      display: none;
+    }
+  }
+
+  mat-expansion-panel-header {
+    padding: 12px 16px;
+    background: transparent;
+
+    &:hover {
+      background: rgba(47, 111, 148, 0.1) !important;
+    }
+
+    mat-panel-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: $button-gradient-start;
+      font-weight: 500;
+      font-size: 14px;
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .credentials-list {
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    text-align: left;
+  }
+
+  .credential-item {
+    margin-bottom: 12px;
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    border-left: 3px solid $button-gradient-start;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      display: block;
+      font-size: 11px;
+      color: $text-secondary;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .credential-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: $text-primary;
+      flex-wrap: wrap;
+
+      @media (max-width: $tablet) {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+
+      span {
+        background: linear-gradient(135deg, rgba(47, 111, 148, 0.1) 0%, rgba(110, 141, 115, 0.1) 100%);
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 500;
+      }
+
+      .divider {
+        background: none;
+        padding: 0;
+        color: $text-secondary;
+
+        @media (max-width: $tablet) {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+// Responsive adjustments
+@media (max-width: $tablet) {
+  .login-card {
+    border-radius: 20px;
+  }
+
+  .logo-circle {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 25px;
+
+    .logo-inner .lock-icon {
+      font-size: 32px;
+      width: 32px;
+      height: 32px;
+    }
+  }
+}
+
+
+

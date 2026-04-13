@@ -1,0 +1,98 @@
+<div class="alertas-container">
+  <!-- Filtros Section -->
+  @if (alertas && alertas.length > 0) {
+  <div class="filtros">
+    <div class="filter-group">
+      <button
+        class="filter-btn"
+        [class.active]="filtroTipo === 'todos'"
+        (click)="setFiltroTipo('todos')">
+        Todos
+      </button>
+      <button
+        class="filter-btn tipo-alerta"
+        [class.active]="filtroTipo === 'predicción'"
+        (click)="setFiltroTipo('predicción')">
+        🚨 Alertas
+      </button>
+      <button
+        class="filter-btn tipo-recomendacion"
+        [class.active]="filtroTipo === 'recomendación'"
+        (click)="setFiltroTipo('recomendación')">
+        💡 Sugerencias
+      </button>
+      <button
+        class="filter-btn tipo-estadistica"
+        [class.active]="filtroTipo === 'estadística'"
+        (click)="setFiltroTipo('estadística')">
+        📊 Estadística
+      </button>
+      <button
+        class="filter-btn criticas-btn"
+        [class.active]="mostrarSoloCriticas"
+        (click)="toggleCriticas()">
+        🔴 Solo Críticas
+      </button>
+    </div>
+  </div>
+  }
+
+  @if (!alertas || alertas.length === 0) {
+    <div class="empty-state">
+      <mat-icon>info</mat-icon>
+      <p>Sin alertas predictivas en este momento</p>
+    </div>
+  }
+
+  @if (alertasFiltr && alertasFiltr.length > 0) {
+    <div class="alertas-list">
+      @for (alerta of alertasFiltr; track alerta.id) {
+        <div class="alert-card" [class.critical]="alerta.esCritico" [class.viewed]="alerta.visto">
+          <div class="card-header">
+            <div class="tipo-badge" [style.background]="getTipoColor(alerta.tipo)">
+              {{ getTipoLabel(alerta.tipo) }}
+            </div>
+            @if (alerta.esCritico) {
+              <span class="critical-badge">CRITICA</span>
+            }
+            <button
+              (click)="marcarComoVisto(alerta)"
+              class="visto-btn"
+              [title]="alerta.visto ? 'Marcar como no visto' : 'Marcar como visto'">
+              <span>{{ alerta.visto ? '✓' : '○' }}</span>
+            </button>
+          </div>
+
+          <div class="card-content">
+            <h3>{{ alerta['título'] }}</h3>
+            <p class="date">{{ alerta['fechaGeneración'] | date: 'mediumDate' }}</p>
+            <p class="description">{{ alerta['descripción'] }}</p>
+
+            @if (alerta.areasAfectadas && alerta.areasAfectadas.length > 0) {
+              <div class="areas">
+                <span class="areas-label">Areas afectadas:</span>
+                @for (area of alerta.areasAfectadas; track area.id) {
+                  <span class="area-chip">{{ area.nombre }}</span>
+                }
+              </div>
+            }
+
+            <div class="confianza">
+              <label>Confianza</label>
+              <div class="confianza-bar">
+                <span class="confianza-fill" [style.width.%]="alerta.nivelConfianza"></span>
+              </div>
+              <span class="confianza-value">{{ alerta.nivelConfianza }}%</span>
+            </div>
+
+            @if (alerta.accionRecomendada) {
+              <p class="accion">
+                <strong>Acción recomendada:</strong> {{ alerta.accionRecomendada }}
+              </p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

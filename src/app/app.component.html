@@ -1,0 +1,155 @@
+<ng-container *ngIf="(currentUser$ | async) as authenticatedUser; else loginView">
+  <!-- Header fijo arriba -->
+  <app-header
+    class="app-header"
+    [highContrastEnabled]="highContrastEnabled"
+    (toggleMenu)="toggleSidenav()"
+    (toggleHighContrast)="toggleHighContrast()">
+  </app-header>
+
+  <mat-sidenav-container
+    class="app-container"
+    [class.sidenav-collapsed]="isCollapsed && (isDesktop$ | async)"
+    [hasBackdrop]="(isMobile$ | async) || (isTablet$ | async)">
+    <!-- Sidebar Navigation -->
+    <mat-sidenav
+      #sidenav
+      class="sidenav"
+      [ngClass]="{'collapsed': isCollapsed && (isDesktop$ | async)}"
+      [opened]="(sidenavOpened$ | async) ?? false"
+      [mode]="(isDesktop$ | async) ? 'side' : 'over'"
+      [disableClose]="(isDesktop$ | async) ? true : false"
+    >
+    <!-- User Section -->
+    <div class="user-section" *ngIf="(currentUser$ | async) as user">
+      <div class="user-avatar">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <div class="user-info" *ngIf="!isCollapsed">
+        <p class="user-name">{{ user.nombre }}</p>
+        <p class="user-role">{{ user.rol }}</p>
+      </div>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Navigation Menu -->
+    <mat-nav-list class="nav-menu">
+      <!-- Panel -->
+      <mat-list-item
+        *ngIf="canViewDashboard(authenticatedUser?.rol)"
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        (click)="closeReportesSubmenu(); closeSidenavOnMobile(); resetContentScroll()"
+        [matTooltip]="isCollapsed ? 'Panel' : ''"
+        matTooltipPosition="right">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle *ngIf="!isCollapsed">Panel</span>
+      </mat-list-item>
+
+      <div class="menu-group" *ngIf="canAccessReportesMenu(authenticatedUser?.rol)">
+        <!-- Reportes -->
+        <mat-list-item
+          (click)="toggleReportes()"
+          class="menu-trigger"
+          [matTooltip]="isCollapsed ? 'Reportes' : ''"
+          matTooltipPosition="right">
+          <mat-icon matListItemIcon>assessment</mat-icon>
+          <span matListItemTitle *ngIf="!isCollapsed">Reportes</span>
+        </mat-list-item>
+
+        <!-- Submenú de Reportes -->
+        <div class="submenu" [ngClass]="{'expanded': reportesExpanded}" *ngIf="!isCollapsed">
+          <mat-list-item
+            *ngIf="canCreateReporte(authenticatedUser?.rol)"
+            routerLink="/reportes/crear"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile(); resetContentScroll()"
+            class="submenu-item">
+            <mat-icon matListItemIcon>add_circle</mat-icon>
+            <span matListItemTitle>Crear Reporte</span>
+          </mat-list-item>
+          <mat-list-item
+            *ngIf="canViewHistorial(authenticatedUser?.rol)"
+            routerLink="/reportes/historial"
+            routerLinkActive="active"
+            (click)="closeSidenavOnMobile(); resetContentScroll()"
+            class="submenu-item">
+            <mat-icon matListItemIcon>history</mat-icon>
+            <span matListItemTitle>Historial</span>
+          </mat-list-item>
+        </div>
+      </div>
+
+      <!-- Administración (solo para roles admin) -->
+      <mat-list-item
+        *ngIf="canAccessAdministracion(authenticatedUser?.rol)"
+        routerLink="/administracion"
+        routerLinkActive="active"
+        (click)="closeReportesSubmenu(); closeSidenavOnMobile(); resetContentScroll()"
+        [matTooltip]="isCollapsed ? 'Administración' : ''"
+        matTooltipPosition="right">
+        <mat-icon matListItemIcon>settings</mat-icon>
+        <span matListItemTitle *ngIf="!isCollapsed">Administración</span>
+      </mat-list-item>
+
+      <!-- Configuración por usuario -->
+      <mat-list-item
+        routerLink="/configuracion"
+        routerLinkActive="active"
+        (click)="closeReportesSubmenu(); closeSidenavOnMobile(); resetContentScroll()"
+        [matTooltip]="isCollapsed ? 'Configuración' : ''"
+        matTooltipPosition="right">
+        <mat-icon matListItemIcon>tune</mat-icon>
+        <span matListItemTitle *ngIf="!isCollapsed">Configuración</span>
+      </mat-list-item>
+    </mat-nav-list>
+
+    <mat-divider></mat-divider>
+
+    <!-- Accesibilidad -->
+    <div class="contrast-section">
+      <button
+        mat-stroked-button
+        type="button"
+        class="contrast-btn"
+        (click)="toggleHighContrast()"
+        [class.active]="highContrastEnabled"
+        [class.icon-only]="isCollapsed"
+        [matTooltip]="isCollapsed ? (highContrastEnabled ? 'Desactivar alto contraste' : 'Activar alto contraste') : ''"
+        matTooltipPosition="right">
+        <mat-icon>{{ highContrastEnabled ? 'contrast' : 'contrast_circle' }}</mat-icon>
+        <span *ngIf="!isCollapsed">{{ highContrastEnabled ? 'Alto Contraste Activado' : 'Activar Alto Contraste' }}</span>
+      </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Logout Button -->
+    <div class="logout-section">
+      <button mat-stroked-button color="warn" (click)="logout()" class="logout-btn" [class.icon-only]="isCollapsed">
+        <mat-icon>logout</mat-icon>
+        <span *ngIf="!isCollapsed">Cerrar Sesión</span>
+      </button>
+    </div>
+  </mat-sidenav>
+
+  <!-- Main Content -->
+  <mat-sidenav-content class="main-content" #mainContent>
+    <!-- Network Status Indicator -->
+    <app-network-status></app-network-status>
+
+    <!-- Router Outlet -->
+    <div class="router-wrapper" #routerWrapper>
+      <router-outlet (activate)="onRouteActivate()"></router-outlet>
+    </div>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+</ng-container>
+
+<!-- Vista para usuarios no autenticados -->
+<ng-template #loginView>
+  <div class="login-view">
+    <router-outlet></router-outlet>
+  </div>
+</ng-template>

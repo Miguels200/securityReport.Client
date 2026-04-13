@@ -1,0 +1,409 @@
+﻿// Colores semÃ¡nticos
+$color-bajo: #4f8a5b;
+$color-medio: #d0a24b;
+$color-alto: #b7474f;
+$color-critico: #8b3b63;
+$primary: #1f3c88;
+
+.historial-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+
+  @media (min-width: 600px) {
+    padding: 24px;
+    gap: 20px;
+  }
+}
+
+// Header
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+
+  h1 {
+    font-size: 24px;
+    margin: 0;
+    font-weight: 600;
+
+    @media (max-width: 599px) {
+      font-size: 20px;
+    }
+  }
+
+  .btn-crear {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+
+    @media (max-width: 599px) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+}
+
+// Card de SincronizaciÃ³n Pendiente
+.pending-sync-card {
+  background: #f7f4ea;
+  border-left: 4px solid #d0a24b;
+
+  mat-card-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #8b6a2d;
+
+    .pending-icon {
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    .delete-pending-btn {
+      width: 32px;
+      height: 32px;
+      line-height: 32px;
+      margin-left: 4px;
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .offline-note {
+      margin-left: auto;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+  }
+}
+
+// Filtros
+.filters-card {
+  border-radius: 8px;
+
+  mat-card-header {
+    padding: 16px;
+    background: rgba($primary, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+    }
+  }
+
+  mat-card-content {
+    padding: 16px;
+
+    @media (min-width: 600px) {
+      padding: 20px;
+    }
+  }
+}
+
+.filter-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+
+  @media (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.filter-field {
+  width: 100%;
+}
+
+.filter-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  grid-column: 1 / -1;
+  margin-top: 12px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    @media (max-width: 599px) {
+      flex: 1;
+      justify-content: center;
+    }
+  }
+}
+
+// Card list
+.table-card {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.loading-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px;
+  background: rgba($primary, 0.05);
+}
+
+.reporte-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.reporte-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+  border-bottom: 1px solid #e8eef2;
+  transition: background 0.15s;
+  min-height: 72px;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: #f4f7fa;
+
+    .tipo-stripe {
+      opacity: 1;
+    }
+  }
+
+  &:first-child {
+    border-top: 1px solid #e8eef2;
+  }
+}
+
+.tipo-stripe {
+  width: 4px;
+  align-self: stretch;
+  flex-shrink: 0;
+  border-radius: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+
+  &.tipo-condicion { background: #2f82d4; }
+  &.tipo-acto      { background: #d4920a; }
+  &.tipo-incidente { background: #cc3f3f; }
+  &.tipo-sin-tipo,
+  &.tipo-default   { background: #9ab0bc; }
+}
+
+.row-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row-titulo {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a2530;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-fecha {
+  font-size: 12px;
+  color: #7a8a94;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.row-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  color: #7a8a94;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+.row-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+// Pill genérico compartido
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+
+  mat-icon {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+  }
+}
+
+// Tipo pill
+.tipo-pill {
+  &.tipo-condicion { background: #deedfb; color: #1a5eab; border-color: #9dc4e8; }
+  &.tipo-acto      { background: #fef3e2; color: #8b5a00; border-color: #f0c97a; }
+  &.tipo-incidente { background: #fce4e4; color: #a12828; border-color: #e8a0a0; }
+}
+
+// Estado pill (reusa mismos colores)
+.estado-pill {
+  &.estado-nuevo     { background: #dcebf3; color: #2f6f94; border-color: #9ec2d8; }
+  &.estado-revision  { background: #f7edd7; color: #8b6a2d; border-color: #e3cca0; }
+  &.estado-asignado  { background: #e5efec; color: #4f6f67; border-color: #bdd0c9; }
+  &.estado-correccion{ background: #f3ebe0; color: #7a5a3b; border-color: #d9c3a3; }
+  &.estado-resuelto  { background: #e3efe6; color: #3f7349; border-color: #b6d1bc; }
+  &.estado-cerrado   { background: #e6ecef; color: #516775; border-color: #becbd2; }
+  &.estado-rechazado { background: #f6e3e6; color: #a13a42; border-color: #deb4b8; }
+}
+
+// Riesgo pill
+.riesgo-pill {
+  &.riesgo-bajo   { background: rgba($color-bajo, 0.15);   color: #2f6d3b; border-color: rgba($color-bajo, 0.35); }
+  &.riesgo-medio  { background: rgba($color-medio, 0.2);   color: #8b5d08; border-color: rgba($color-medio, 0.45); }
+  &.riesgo-alto   { background: rgba($color-alto, 0.16);   color: #9f1f27; border-color: rgba($color-alto, 0.4); }
+  &.riesgo-critico{ background: rgba($color-critico, 0.18);color: #7a1f4c; border-color: rgba($color-critico, 0.45); }
+}
+
+// Área pill
+.area-pill-sm {
+  background: #edf1f3;
+  color: #4a6070;
+  border-color: #ccd5da;
+}
+
+.witness-pill {
+  background: #f6ecff;
+  color: #6b3da1;
+  border-color: #d4b9f0;
+}
+
+.plan-pill {
+  background: #e7f6eb;
+  color: #2f7b45;
+  border-color: #b8dfc2;
+}
+
+
+
+// Empty State
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 16px;
+  text-align: center;
+  background: #f0f3f0;
+
+  .empty-state-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: #b8c4cc;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 18px;
+    color: #4f5f6b;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+  }
+
+  p {
+    color: #61707c;
+    margin: 0 0 16px 0;
+    max-width: 400px;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    mat-icon {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+      margin-bottom: 0;
+      color: inherit;
+    }
+  }
+
+  @media (min-width: 600px) {
+    padding: 64px 32px;
+
+    .empty-state-icon {
+      font-size: 80px;
+      width: 80px;
+      height: 80px;
+    }
+
+    h3 {
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+}
+
+// Paginador
+::ng-deep {
+  .mat-mdc-paginator {
+    background: #f0f3f0;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+  }
+}
+
+

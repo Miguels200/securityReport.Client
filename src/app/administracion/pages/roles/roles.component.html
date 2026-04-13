@@ -1,0 +1,32 @@
+<div class="roles-container">
+  <div class="roles-grid">
+    <mat-card *ngFor="let role of roles" class="role-card">
+      <div class="role-header">
+        <h3>{{ role.name }}</h3>
+        <p class="description">{{ role.description }}</p>
+      </div>
+
+      <mat-card-content>
+        <h4>Permisos</h4>
+        <mat-selection-list (selectionChange)="onPermisoSelectionChange(role.name, $event)">
+          <mat-list-option
+            *ngFor="let permiso of permisos"
+            [value]="permiso.id"
+            [selected]="hasPermiso(role.name, permiso.id)"
+          >
+            {{ permiso.nombre }}
+          </mat-list-option>
+        </mat-selection-list>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button
+          mat-stroked-button
+          color="primary"
+          (click)="guardarCambios(role.name)">
+          Guardar Cambios
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

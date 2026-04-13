@@ -1,0 +1,496 @@
+<div class="detalle-container" *ngIf="!isLoading">
+  <!-- Header con botón atrás -->
+  <div class="detalle-header">
+    <button mat-icon-button (click)="volver()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Detalle del Reporte</h1>
+    <div class="spacer"></div>
+    <button
+      mat-stroked-button
+      class="delete-report-btn"
+      color="warn"
+      *ngIf="canDeleteReporte"
+      (click)="eliminarReporte()"
+      type="button">
+      <mat-icon>delete</mat-icon>
+      Eliminar
+    </button>
+  </div>
+
+  <!-- Contenido del Reporte -->
+  <div class="detalle-content" *ngIf="reporte">
+    <!-- Información Principal -->
+    <mat-card class="info-card">
+      <mat-card-header class="info-main-header">
+        <div class="header-texts">
+          <h2>{{ reporte.titulo }}</h2>
+          <p class="fecha">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ reporte.fechaReporte | date: 'medium' }}</span>
+          </p>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <!-- Estado y Riesgo -->
+        <div class="status-row">
+          <mat-chip-set>
+            <mat-chip [class]="getEstadoClass()">
+              {{ reporte.estado }}
+            </mat-chip>
+            <mat-chip [class]="getRiesgoClass()">
+              Riesgo: {{ reporte.nivelRiesgo }}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+
+        <!-- Información General -->
+        <div class="info-grid">
+          <div class="info-item" *ngIf="reporte.tipoReporte">
+            <strong>Tipo de Reporte:</strong>
+            <span class="tipo-reporte-badge" [ngClass]="getTipoClass(reporte.tipoReporte.nombre)">
+              <mat-icon>{{ getTipoIcon(reporte.tipoReporte.nombre) }}</mat-icon>
+              {{ reporte.tipoReporte.nombre }}
+            </span>
+          </div>
+          <div class="info-item">
+            <strong>Área:</strong>
+            <span>{{ reporte.area.nombre || 'N/A' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Ubicación:</strong>
+            <span>{{ reporte.ubicacion || 'No especificada' }}</span>
+          </div>
+          <div class="info-item" *ngIf="coordenadasGps && mapaCoordenadasUrl">
+            <strong>Coordenadas GPS:</strong>
+            <a
+              class="map-link"
+              [href]="mapaCoordenadasUrl"
+              target="_blank"
+              rel="noopener">
+              {{ coordenadasGps }}
+              <mat-icon>open_in_new</mat-icon>
+            </a>
+          </div>
+          <div class="info-item">
+            <strong>Reportado por:</strong>
+            <span>{{ reporte.reportadoPor.nombre || 'Anónimo' }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Personas afectadas:</strong>
+            <span>{{ (reporte.personasAfectadas || 1) > 10 ? 'Más de 10' : (reporte.personasAfectadas || 1) }}</span>
+          </div>
+          <div class="info-item">
+            <strong>Testigos:</strong>
+            <span>{{ reporte.tieneTestigos ? 'Sí' : 'No' }}</span>
+          </div>
+          <div class="info-item" *ngIf="reporte.asignadoA">
+            <strong>Asignado a:</strong>
+            <span>{{ reporte.asignadoA.nombre }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="edit-permission-hint" *ngIf="canEditReporte || canDeleteReporte">
+      <mat-icon>edit_note</mat-icon>
+      <span>
+        Tienes permisos sobre este reporte:
+        {{ canEditReporte ? 'editar (Observaciones y Cambiar Estado)' : '' }}
+        {{ canEditReporte && canDeleteReporte ? ' y ' : '' }}
+        {{ canDeleteReporte ? 'eliminar (botón Eliminar en la barra superior)' : '' }}.
+      </span>
+    </div>
+
+    <!-- Descripción -->
+    <mat-card class="description-card">
+      <mat-card-header>
+        <div class="description-header">
+          <h3>Descripción</h3>
+          <span *ngIf="reporte.tipoReporte" class="tipo-reporte-badge" [ngClass]="getTipoClass(reporte.tipoReporte.nombre)">
+            <mat-icon>{{ getTipoIcon(reporte.tipoReporte.nombre) }}</mat-icon>
+            {{ reporte.tipoReporte.nombre }}
+          </span>
+        </div>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ reporte.descripcion }}</p>
+
+        <div class="descripcion-mapa" *ngIf="coordenadasGps && mapaCoordenadasUrl">
+          <span class="coords-text">Coordenadas GPS: {{ coordenadasGps }}</span>
+          <a
+            mat-stroked-button
+            class="mapa-btn"
+            [href]="mapaCoordenadasUrl"
+            target="_blank"
+            rel="noopener">
+            <mat-icon>map</mat-icon>
+            Ver en mapa
+          </a>
+        </div>
+
+        <mat-divider class="my-2"></mat-divider>
+        <h4>Condición Identificada</h4>
+        <p><strong>{{ reporte.condicion.nombre || 'Sin condición registrada' }}</strong></p>
+        <p *ngIf="reporte.condicion.descripcion">{{ reporte.condicion.descripcion }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Evidencias -->
+    <mat-card class="evidencias-card">
+      <mat-card-header>
+        <h3>Evidencias ({{ reporte.evidencias.length }})</h3>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="evidencias-grid" *ngIf="reporte.evidencias.length > 0; else sinEvidencias">
+          <div *ngFor="let evidencia of reporte.evidencias" class="evidencia-item">
+            <img
+              *ngIf="esImagen(evidencia) && !tieneErrorPreview(evidencia)"
+              [src]="evidencia.url || evidencia.data"
+              (click)="abrirImagenAmpliada(evidencia)"
+              (error)="onImagenError(evidencia)"
+              title="Click para ampliar"
+              alt="Evidencia"
+              class="evidencia-imagen">
+            <div
+              *ngIf="!esImagen(evidencia) || tieneErrorPreview(evidencia)"
+              class="documento-placeholder"
+              [class.pdf-card]="esPdf(evidencia)">
+              <div class="doc-head">
+                <div class="doc-icon-wrap" [class.pdf-icon]="esPdf(evidencia)">
+                  <mat-icon>{{ esPdf(evidencia) ? 'picture_as_pdf' : 'description' }}</mat-icon>
+                </div>
+                <span class="doc-type-badge">{{ getTipoArchivoLabel(evidencia) }}</span>
+              </div>
+
+              <p class="doc-name" [title]="evidencia.nombre">{{ evidencia.nombre }}</p>
+
+              <small class="doc-missing" *ngIf="tieneErrorPreview(evidencia)">No se pudo previsualizar la imagen</small>
+
+              <div class="doc-actions" *ngIf="getEvidenciaUrl(evidencia)">
+                <a
+                  mat-stroked-button
+                  class="doc-link-btn"
+                  [href]="getEvidenciaUrl(evidencia)"
+                  target="_blank"
+                  rel="noopener">
+                  <mat-icon>open_in_new</mat-icon>
+                  Abrir
+                </a>
+                <button
+                  mat-stroked-button
+                  class="doc-link-btn"
+                  type="button"
+                  (click)="descargarEvidencia(evidencia)">
+                  <mat-icon>download</mat-icon>
+                  Descargar
+                </button>
+              </div>
+
+              <small class="doc-missing" *ngIf="!getEvidenciaUrl(evidencia)">Archivo no disponible</small>
+            </div>
+            <small class="evidencia-fecha">{{ evidencia.fechaCarga | date: 'short' }}</small>
+          </div>
+        </div>
+        <ng-template #sinEvidencias>
+          <div class="documento-placeholder">
+            <mat-icon>folder_off</mat-icon>
+            <small>No hay evidencias adjuntas en este reporte.</small>
+          </div>
+        </ng-template>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Observaciones -->
+    <mat-card class="observaciones-card">
+      <mat-card-header>
+        <h3>Observaciones</h3>
+        <button
+          mat-icon-button
+          (click)="isEditingObservaciones = !isEditingObservaciones"
+          *ngIf="canEditReporte && !isEditingObservaciones">
+          <mat-icon>edit</mat-icon>
+        </button>
+      </mat-card-header>
+      <mat-card-content>
+        <form [formGroup]="observacionesForm" *ngIf="isEditingObservaciones">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Observaciones</mat-label>
+            <textarea
+              matInput
+              formControlName="observaciones"
+              rows="4">
+            </textarea>
+          </mat-form-field>
+
+          <div class="actions">
+            <button mat-stroked-button (click)="cancelar()">Cancelar</button>
+            <button
+              mat-raised-button
+              color="primary"
+              (click)="guardarObservaciones()"
+              [disabled]="observacionesForm.invalid">
+              Guardar
+            </button>
+          </div>
+        </form>
+
+        <p *ngIf="!isEditingObservaciones" class="observaciones-text">
+          {{ reporte.observaciones || 'Sin observaciones' }}
+        </p>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Cambio de Estado -->
+    <div class="estado-change-card" *ngIf="canEditReporte">
+      <div class="estado-card-encabezado">
+        <mat-icon>swap_horiz</mat-icon>
+        <div>
+          <span class="estado-card-titulo">Cambiar Estado</span>
+          <span class="estado-card-subtitulo">Selecciona el flujo de trabajo del reporte</span>
+        </div>
+      </div>
+      <div class="estado-buttons-row">
+        <button
+          *ngFor="let estado of estadoOptions"
+          class="estado-chip"
+          [ngClass]="getEstadoSlug(estado) + (esEstadoActual(estado) ? ' activo' : '')"
+          (click)="cambiarEstado(estado)"
+          [disabled]="esEstadoActual(estado)"
+          type="button">
+          <mat-icon>{{ getEstadoIcon(estado) }}</mat-icon>
+          <span>{{ getEstadoLabel(estado) }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Plan de Acción IA -->
+    <div class="plan-ia-section" *ngIf="canGenerarPlanIA || planAccionIA">
+      <!-- Botón para generar -->
+      <div class="plan-ia-trigger" *ngIf="canGenerarPlanIA && !planAccionIA && !isGenerandoPlan">
+        <div class="plan-ia-trigger-info">
+          <mat-icon class="plan-ia-icon">psychology</mat-icon>
+          <div>
+            <span class="plan-ia-titulo">Plan de Acción con IA</span>
+            <span class="plan-ia-subtitulo">Genera automáticamente acciones correctivas basadas en normativa colombiana SG-SST</span>
+          </div>
+        </div>
+        <button mat-raised-button color="primary" (click)="generarPlanAccion()" type="button" class="btn-generar-plan">
+          <mat-icon>auto_awesome</mat-icon>
+          Generar Plan de Acción
+        </button>
+      </div>
+
+      <!-- Generando... -->
+      <div class="plan-ia-loading" *ngIf="isGenerandoPlan">
+        <mat-spinner diameter="32"></mat-spinner>
+        <span>Analizando reporte y generando plan de acción...</span>
+      </div>
+
+      <!-- Error -->
+      <div class="plan-ia-error" *ngIf="planAccionError">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ planAccionError }}</span>
+        <button mat-stroked-button color="warn" (click)="generarPlanAccion()" type="button">Reintentar</button>
+      </div>
+
+      <!-- Resultado -->
+      <mat-card class="plan-ia-card" *ngIf="planAccionIA && !isGenerandoPlan">
+        <mat-card-header class="plan-ia-card-header">
+          <div class="plan-ia-header-left">
+            <mat-icon class="plan-ia-icon-header">psychology</mat-icon>
+            <div>
+              <h3>Plan de Acción</h3>
+              <span class="plan-ia-badge" [class.ia-badge]="planAccionIA.generadoConIA" [class.heuristic-badge]="!planAccionIA.generadoConIA">
+                <mat-icon>{{ planAccionIA.generadoConIA ? 'auto_awesome' : 'rule' }}</mat-icon>
+                {{ planAccionIA.generadoConIA ? 'Generado con IA' : 'Generado por reglas' }}
+              </span>
+            </div>
+          </div>
+          <div class="plan-ia-tiempo" [ngClass]="'tiempo-' + (planAccionIA.tiempoEjecucion.tipo | lowercase)">
+            <mat-icon>schedule</mat-icon>
+            <div>
+              <span class="tiempo-label">{{ getTiempoLabel(planAccionIA.tiempoEjecucion.tipo) }}</span>
+              <span class="tiempo-dias">{{ planAccionIA.tiempoEjecucion.diasEstimados }} día(s)</span>
+            </div>
+          </div>
+        </mat-card-header>
+
+        <mat-card-content class="plan-ia-content">
+
+          <form [formGroup]="planAccionForm" *ngIf="isEditingPlanAccion" class="plan-ia-form">
+            <section class="plan-section">
+              <h4><mat-icon>checklist</mat-icon> Acciones Correctivas</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Una acción por línea</mat-label>
+                <textarea matInput formControlName="accionesTexto" rows="8"></textarea>
+              </mat-form-field>
+            </section>
+
+            <section class="plan-section">
+              <h4><mat-icon>inventory_2</mat-icon> Recursos Necesarios</h4>
+              <div class="recursos-grid edit-grid">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Recursos económicos</mat-label>
+                  <textarea matInput formControlName="recursosEconomicos" rows="4"></textarea>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Tiempo</mat-label>
+                  <textarea matInput formControlName="recursosTiempo" rows="4"></textarea>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Personal</mat-label>
+                  <textarea matInput formControlName="recursosPersonal" rows="4"></textarea>
+                </mat-form-field>
+              </div>
+            </section>
+
+            <section class="plan-section plan-section-row edit-row">
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Responsable</mat-label>
+                <input matInput formControlName="responsable">
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Tipo de tiempo</mat-label>
+                <mat-select formControlName="tiempoTipo">
+                  <mat-option value="INMEDIATO">Inmediato</mat-option>
+                  <mat-option value="CORTO_PLAZO">Corto plazo</mat-option>
+                  <mat-option value="MEDIANO_PLAZO">Mediano plazo</mat-option>
+                </mat-select>
+              </mat-form-field>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Días estimados</mat-label>
+                <input matInput type="number" min="0" formControlName="tiempoDias">
+              </mat-form-field>
+            </section>
+
+            <section class="plan-section">
+              <h4><mat-icon>event</mat-icon> Descripción del Tiempo de Ejecución</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Justificación del plazo</mat-label>
+                <textarea matInput formControlName="tiempoDescripcion" rows="4"></textarea>
+              </mat-form-field>
+            </section>
+
+            <section class="plan-section">
+              <h4><mat-icon>gavel</mat-icon> Normativa Colombiana Aplicable</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Una norma por línea</mat-label>
+                <textarea matInput formControlName="normativaTexto" rows="6"></textarea>
+              </mat-form-field>
+            </section>
+
+            <section class="plan-section">
+              <h4><mat-icon>info</mat-icon> Nota</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Disclaimer</mat-label>
+                <textarea matInput formControlName="disclaimer" rows="3"></textarea>
+              </mat-form-field>
+            </section>
+          </form>
+
+          <ng-container *ngIf="!isEditingPlanAccion">
+
+          <!-- Acciones -->
+          <section class="plan-section">
+            <h4><mat-icon>checklist</mat-icon> Acciones Correctivas</h4>
+            <ol class="plan-acciones-list">
+              <li *ngFor="let accion of planAccionIA.acciones">{{ accion }}</li>
+            </ol>
+          </section>
+
+          <!-- Recursos -->
+          <section class="plan-section">
+            <h4><mat-icon>inventory_2</mat-icon> Recursos Necesarios</h4>
+            <div class="recursos-grid">
+              <div class="recurso-item">
+                <span class="recurso-label"><mat-icon>attach_money</mat-icon> Económicos</span>
+                <span>{{ planAccionIA.recursos.economicos }}</span>
+              </div>
+              <div class="recurso-item">
+                <span class="recurso-label"><mat-icon>schedule</mat-icon> Tiempo</span>
+                <span>{{ planAccionIA.recursos.tiempo }}</span>
+              </div>
+              <div class="recurso-item">
+                <span class="recurso-label"><mat-icon>groups</mat-icon> Personal</span>
+                <span>{{ planAccionIA.recursos.personal }}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Responsable y Tiempo -->
+          <section class="plan-section plan-section-row">
+            <div class="plan-responsable">
+              <h4><mat-icon>manage_accounts</mat-icon> Responsable</h4>
+              <span>{{ planAccionIA.responsable }}</span>
+            </div>
+            <div class="plan-plazo">
+              <h4><mat-icon>event</mat-icon> Tiempo de Ejecución</h4>
+              <span>{{ planAccionIA.tiempoEjecucion.descripcion }}</span>
+            </div>
+          </section>
+
+          <!-- Normativa -->
+          <section class="plan-section">
+            <h4><mat-icon>gavel</mat-icon> Normativa Colombiana Aplicable</h4>
+            <div class="normativa-chips">
+              <span class="normativa-chip" *ngFor="let n of planAccionIA.normativaAplicable">{{ n }}</span>
+            </div>
+          </section>
+
+          <!-- Disclaimer -->
+          <div class="plan-disclaimer">
+            <mat-icon>info</mat-icon>
+            <small>{{ planAccionIA.disclaimer }}</small>
+          </div>
+
+          </ng-container>
+
+          <div class="plan-ia-actions">
+            <button mat-stroked-button (click)="planAccionIA = null; isEditingPlanAccion = false" type="button" [disabled]="isSavingPlanAccion" *ngIf="canGenerarPlanIA">
+              <mat-icon>refresh</mat-icon>
+              Regenerar
+            </button>
+            <button mat-stroked-button color="primary" type="button" (click)="editarPlanAccion()" *ngIf="canGenerarPlanIA && canEditReporte && !isEditingPlanAccion" [disabled]="isSavingPlanAccion">
+              <mat-icon>edit</mat-icon>
+              Editar
+            </button>
+            <button mat-stroked-button type="button" (click)="cancelarEdicionPlanAccion()" *ngIf="canGenerarPlanIA && canEditReporte && isEditingPlanAccion" [disabled]="isSavingPlanAccion">
+              <mat-icon>close</mat-icon>
+              Cancelar
+            </button>
+            <button mat-raised-button color="primary" type="button" (click)="guardarCorreccionesPlanAccion()" *ngIf="canGenerarPlanIA && canEditReporte && isEditingPlanAccion" [disabled]="planAccionForm.invalid || isSavingPlanAccion">
+              <mat-icon>{{ isSavingPlanAccion ? 'hourglass_top' : 'save' }}</mat-icon>
+              Guardar correcciones
+            </button>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+  </div>
+</div>
+
+<div class="imagen-lightbox" *ngIf="imagenAmpliadaUrl" (click)="cerrarImagenAmpliada()">
+  <button
+    mat-icon-button
+    type="button"
+    class="lightbox-close"
+    aria-label="Cerrar vista ampliada"
+    (click)="cerrarImagenAmpliada(); $event.stopPropagation()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <img
+    [src]="imagenAmpliadaUrl"
+    [alt]="imagenAmpliadaNombre"
+    (click)="$event.stopPropagation()"
+    class="lightbox-imagen">
+</div>
+
+<!-- Loading State -->
+<div class="loading-state" *ngIf="isLoading">
+  <mat-spinner></mat-spinner>
+  <p>Cargando reporte...</p>
+</div>

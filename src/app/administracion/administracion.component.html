@@ -1,0 +1,37 @@
+<div class="admin-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1>Administración</h1>
+    <p class="subtitle">Gestión de usuarios, roles y configuración del sistema</p>
+  </div>
+
+  <!-- Tabs Content -->
+  <mat-tab-group class="admin-tabs" [(selectedIndex)]="selectedTabIndex">
+    <!-- Usuarios Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>people</mat-icon>
+        <span>Usuarios</span>
+      </ng-template>
+      <app-usuarios></app-usuarios>
+    </mat-tab>
+
+    <!-- Roles Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>security</mat-icon>
+        <span>Roles & Permisos</span>
+      </ng-template>
+      <app-roles></app-roles>
+    </mat-tab>
+
+    <!-- Configuración Tab -->
+    <mat-tab>
+      <ng-template mat-tab-label>
+        <mat-icon>settings</mat-icon>
+        <span>Configuración</span>
+      </ng-template>
+      <app-configuracion></app-configuracion>
+    </mat-tab>
+  </mat-tab-group>
+</div>

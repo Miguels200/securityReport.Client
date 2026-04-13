@@ -1,0 +1,453 @@
+﻿// Variables y colores semÃ¡nticos
+$color-bajo: #4f8a5b;
+$color-medio: #d0a24b;
+$color-alto: #b7474f;
+$color-critico: #8b3b63;
+$color-primary: #1f3c88;
+$color-success: #4f8a5b;
+$color-warning: #d0a24b;
+
+.crear-reporte-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding: 0;
+}
+
+// Header Section
+.header-section {
+  background: linear-gradient(135deg, $color-primary 0%, #2f6f94 100%);
+  color: white;
+  padding: 20px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h1 {
+    font-size: 22px;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .tiempo {
+    font-size: 12px;
+    opacity: 0.9;
+    display: block;
+    margin-bottom: 12px;
+  }
+
+  .progress-bar {
+    margin-top: 12px;
+    border-radius: 4px;
+  }
+
+  @media (min-width: 600px) {
+    padding: 24px;
+
+    h1 {
+      font-size: 26px;
+    }
+  }
+}
+
+// Indicador de ConexiÃ³n
+.connection-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff3cd;
+  color: #856404;
+  padding: 12px 16px;
+  border-bottom: 2px solid #ffc107;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  span {
+    font-size: 13px;
+    font-weight: 500;
+  }
+}
+
+// Stepper
+.form-stepper {
+  background: transparent;
+  flex: 1;
+
+  ::ng-deep {
+    .mdc-stepper__header {
+      background: white;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      padding: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+
+      .mat-step-header {
+        flex: 1;
+        min-width: auto;
+        padding: 0;
+
+        .mat-step-label {
+          display: flex;
+          justify-content: center;
+          padding: 16px 12px;
+          font-size: 12px;
+          text-align: center;
+
+          @media (min-width: 600px) {
+            padding: 16px 16px;
+            font-size: 13px;
+          }
+        }
+
+        &.mat-step-header-active {
+          background: rgba($color-primary, 0.05);
+        }
+      }
+    }
+
+    .mat-horizontal-stepper-wrapper {
+      padding: 20px 16px;
+
+      @media (min-width: 600px) {
+        padding: 24px;
+      }
+    }
+  }
+}
+
+// Contenido de los pasos
+.step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 0 0 12px 0;
+    font-weight: 600;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  @media (min-width: 600px) {
+    gap: 24px;
+
+    h3 {
+      font-size: 20px;
+      margin: 0 0 16px 0;
+    }
+
+    form {
+      gap: 20px;
+    }
+  }
+}
+
+// Full-width fields
+.full-width {
+  width: 100%;
+}
+
+.half-width {
+  width: calc(50% - 8px);
+  display: inline-block;
+
+  @media (max-width: 599px) {
+    width: 100%;
+  }
+}
+
+.half-width-checkbox {
+  margin-top: 16px;
+
+  @media (max-width: 599px) {
+    display: block;
+    margin: 16px 0;
+  }
+}
+
+// Label de Riesgo
+.label-riesgo {
+  font-size: 13px;
+  color: #4f5f6b;
+  font-weight: 500;
+  margin: 0 0 12px 0;
+}
+
+// Selector de Riesgo
+.risk-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+
+  @media (max-width: 599px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  mat-radio-group {
+    display: contents;
+  }
+
+  mat-radio-button {
+    width: 100%;
+
+    ::ng-deep {
+      .mdc-radio {
+        width: 10%;
+      }
+    }
+  }
+}
+
+// Risk Badge
+.risk-badge {
+  display: block;
+  padding: 12px 8px;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+  cursor: pointer;
+
+  &.bajo {
+    background: #E8F5E9;
+    color: #2E7D32;
+    border-left: 3px solid #4f8a5b;
+  }
+
+  &.medio {
+    background: #FFF3E0;
+    color: #E65100;
+    border-left: 3px solid #d0a24b;
+  }
+
+  &.alto {
+    background: #FFEBEE;
+    color: #B71C1C;
+    border-left: 3px solid #b7474f;
+  }
+
+  &.critico {
+    background: #F3E5F5;
+    color: #6A1B9A;
+    border-left: 3px solid #8b3b63;
+  }
+
+  @media (min-width: 600px) {
+    padding: 14px 10px;
+    font-size: 13px;
+  }
+}
+
+// SecciÃ³n Opcional
+.optional-section {
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.02);
+  border-radius: 4px;
+  border: 1px dashed rgba(0, 0, 0, 0.12);
+
+  .add-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    justify-content: flex-start;
+    color: $color-primary;
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .gps-value {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: #4f5f6b;
+    font-weight: 500;
+  }
+}
+
+// Hint text
+.hint {
+  font-size: 13px;
+  color: #61707c;
+  text-align: center;
+}
+
+// Upload Section
+.upload-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drop-zone {
+  border: 2px dashed #bbb;
+  border-radius: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: #f0f3f0;
+
+  &:hover {
+    border-color: $color-primary;
+    background: rgba($color-primary, 0.02);
+  }
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    color: $color-primary;
+    opacity: 0.5;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin: 12px 0 4px 0;
+    font-weight: 500;
+    color: #333;
+  }
+
+  small {
+    color: #61707c;
+    font-size: 12px;
+  }
+
+  @media (min-width: 600px) {
+    padding: 48px 24px;
+  }
+}
+
+// Files List
+.files-list {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+
+  h4 {
+    margin: 0;
+    padding: 12px 16px;
+    background: rgba(0, 0, 0, 0.02);
+    font-size: 13px;
+    font-weight: 600;
+    color: #4f5f6b;
+  }
+
+  mat-list {
+    padding: 0 !important;
+  }
+
+  mat-list-item {
+    min-height: 56px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+}
+
+// Step Actions (Botones de navegaciÃ³n)
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+
+  button {
+    flex: 1;
+    height: 48px;
+    font-size: 14px;
+    font-weight: 500;
+
+    @media (min-width: 600px) {
+      flex: 0 1 auto;
+      min-width: 140px;
+    }
+
+    mat-icon {
+      margin-left: 8px;
+    }
+  }
+
+  .cancel-btn {
+    color: #61707c;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.04);
+    }
+  }
+
+  @media (min-width: 600px) {
+    justify-content: flex-end;
+    margin-top: 32px;
+  }
+}
+
+// BotÃ³n Spinner
+mat-spinner {
+  display: inline-block;
+  margin-right: 8px;
+
+  ::ng-deep circle {
+    stroke: white !important;
+  }
+}
+
+// Animaciones
+@keyframes fadeInOut {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// [[@fadeInOut]] {
+//   animation: fadeInOut 0.3s ease-in-out;
+// }
+
+// Media queries para tablet
+@media (min-width: 600px) and (max-width: 1023px) {
+  .crear-reporte-container {
+    padding: 16px;
+  }
+}
+
+// Media queries para desktop
+@media (min-width: 1024px) {
+  .form-stepper {
+    ::ng-deep {
+      .mat-horizontal-stepper-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+    }
+  }
+
+  .step-content {
+    max-width: 800px;
+  }
+}
+
+

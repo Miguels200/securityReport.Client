@@ -1,0 +1,126 @@
+﻿// Styles
+
+$primary: #1f3c88;
+
+.usuarios-container {
+  padding: 1.5rem;
+
+  .action-bar {
+    margin-bottom: 1.5rem;
+
+    button {
+      height: 44px;
+      border-radius: 999px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  .form-card {
+    background: white;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #cfd8d3;
+    box-shadow: 0 8px 24px rgba(18, 43, 65, 0.08);
+    margin-bottom: 2rem;
+
+    h3 {
+      margin: 0 0 1rem;
+      padding: 10px 12px;
+      background: linear-gradient(135deg, rgba($primary, 0.08) 0%, rgba(47, 111, 148, 0.06) 100%);
+      border: 1px solid #cfd8d3;
+      border-radius: 10px;
+      color: #1e2a35;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+
+      .btn-group {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 0.5rem;
+
+        button {
+          height: 42px;
+          border-radius: 999px;
+          font-weight: 700;
+          padding: 0 20px;
+        }
+      }
+    }
+  }
+
+  .table-container {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid #cfd8d3;
+    box-shadow: 0 8px 24px rgba(18, 43, 65, 0.08);
+    overflow: hidden;
+
+    .users-table {
+      width: 100%;
+
+      th {
+        background: linear-gradient(135deg, rgba($primary, 0.08) 0%, rgba(47, 111, 148, 0.06) 100%);
+        font-weight: 700;
+        color: #1e2a35;
+        font-size: 0.95rem;
+      }
+
+      tr:hover {
+        background: #f0f3f0;
+      }
+
+      td {
+        padding: 1rem;
+        color: #2f3e4a;
+        font-size: 0.95rem;
+      }
+
+      mat-select {
+        width: 100%;
+      }
+
+      button[mat-icon-button] {
+        border-radius: 8px;
+      }
+    }
+
+    mat-paginator {
+      background: #eef2f4;
+      border-top: 1px solid #cfd8d3;
+    }
+  }
+}
+
+// Responsive
+@media (max-width: 600px) {
+  .usuarios-container {
+    padding: 1rem;
+
+    .form-card {
+      form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .table-container {
+      .users-table {
+        font-size: 0.85rem;
+
+        td, th {
+          padding: 0.75rem;
+        }
+      }
+    }
+  }
+}
+
