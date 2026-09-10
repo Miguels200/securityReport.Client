@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, BehaviorSubject, throwError } from 'rxjs';
 import { tap, catchError, map } from 'rxjs/operators';
-import { Reporte, ReporteEstado, ApiResponse, Area, TipoReporte, PlanAccionIA } from '../models';
+import { Reporte, ReporteEstado, ApiResponse, Area, TipoReporte, PlanAccionIA, AnalisisClasificacionIA } from '../models';
 import { environment } from '../../../environments/environment';
 
 /**
@@ -39,6 +39,18 @@ export class ReporteService {
   }
 
   /**
+   * Consultar el resultado de un analisis de clasificacion de riesgo por IA.
+   */
+  obtenerAnalisis(analysisId: string): Observable<AnalisisClasificacionIA> {
+    return this.http.get<AnalisisClasificacionIA>(`${environment.apiBaseUrl}/analisis/${analysisId}`).pipe(
+      catchError(error => {
+        console.error('Error al consultar el analisis IA:', error);
+        return throwError(() => error);
+      })
+    );
+  }
+
+  /**
    * Generar plan de acción con IA para un reporte
    */
   generarPlanAccion(reporteId: string): Observable<PlanAccionIA> {
@@ -58,7 +70,8 @@ export class ReporteService {
         },
         normativaAplicable: raw.normativaAplicable ?? raw.NormativaAplicable ?? [],
         disclaimer:         raw.disclaimer ?? raw.Disclaimer ?? '',
-        generadoConIA:      raw.generadoConIA ?? raw.GeneradoConIA ?? false
+        generadoConIA:      raw.generadoConIA ?? raw.GeneradoConIA ?? false,
+        origen:             raw.origen ?? raw.Origen ?? undefined
       } as PlanAccionIA)),
       catchError(error => {
         console.error('Error al generar plan de acción:', error);
@@ -84,7 +97,8 @@ export class ReporteService {
         },
         normativaAplicable: raw.normativaAplicable ?? raw.NormativaAplicable ?? [],
         disclaimer: raw.disclaimer ?? raw.Disclaimer ?? '',
-        generadoConIA: raw.generadoConIA ?? raw.GeneradoConIA ?? false
+        generadoConIA: raw.generadoConIA ?? raw.GeneradoConIA ?? false,
+        origen: raw.origen ?? raw.Origen ?? undefined
       } as PlanAccionIA)),
       catchError(error => {
         console.error('Error al guardar plan de acción:', error);
@@ -394,7 +408,8 @@ export class ReporteService {
       },
       asignadoA: raw?.asignadoA,
       evidencias,
-      observaciones: raw?.observaciones ?? ''
+      observaciones: raw?.observaciones ?? '',
+      analysisId: raw?.analysisId ?? undefined
     };
   }
 
@@ -431,7 +446,8 @@ export class ReporteService {
       },
       normativaAplicable: source.normativaAplicable ?? source.NormativaAplicable ?? [],
       disclaimer: source.disclaimer ?? source.Disclaimer ?? '',
-      generadoConIA: !!(source.generadoConIA ?? source.GeneradoConIA)
+      generadoConIA: !!(source.generadoConIA ?? source.GeneradoConIA),
+      origen: source.origen ?? source.Origen ?? undefined
     };
   }
 

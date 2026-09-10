@@ -2,13 +2,16 @@ import { Component, OnInit, OnDestroy, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { Subject, interval } from 'rxjs';
+import { takeUntil, switchMap, takeWhile } from 'rxjs/operators';
 import { ReporteService } from '../../core/services';
 import { OfflineService } from '../../core/offline/offline.service';
-import { Evidencia, Reporte, ReporteEstado, PlanAccionIA } from '../../core/models';
+import { Evidencia, Reporte, ReporteEstado, PlanAccionIA, AnalisisClasificacionIA } from '../../core/models';
 import { AuthService } from '../../core/services/auth.service';
 import { PermissionService } from '../../core/services/permission.service';
+
+const ANALISIS_ESTADOS_EN_PROCESO = ['Pending', 'Processing'];
+const ANALISIS_POLLING_INTERVALO_MS = 4000;
 
 /**
  * Componente Detalle de Reporte
@@ -40,6 +43,12 @@ export class DetalleReporteComponent implements OnInit, OnDestroy {
   planAccionError = '';
   estadoOptions = Object.values(ReporteEstado);
   private evidenciasConErrorPreview = new Set<string>();
+
+  // Analisis IA (clasificacion de riesgo)
+  analisisIA: AnalisisClasificacionIA | null = null;
+  private analisisPollingActivo = false;
+  // Configurable solo para pruebas (permite polling rapido sin fakeAsync/zone.js en un proyecto zoneless).
+  private analisisPollingIntervaloMs = ANALISIS_POLLING_INTERVALO_MS;
 
   private destroy$ = new Subject<void>();
 
@@ -76,6 +85,39 @@ export class DetalleReporteComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
+  }
+
+  /**
+   * Consulta el analisis IA una vez, y si sigue Pending/Processing, hace polling moderado
+   * hasta que quede Completed/Failed o el componente se destruya. Nunca hace polling infinito.
+   */
+  private iniciarPollingAnalisisIA(analysisId: string): void {
+    if (this.analisisPollingActivo) return;
+    this.analisisPollingActivo = true;
+
+    interval(this.analisisPollingIntervaloMs).pipe(
+      switchMap(() => this.reporteService.obtenerAnalisis(analysisId)),
+      takeWhile(a => ANALISIS_ESTADOS_EN_PROCESO.includes(a.status), true),
+      takeUntil(this.destroy$)
+    ).subscribe({
+      next: (analisis) => {
+        this.analisisIA = analisis;
+        this.cdr.detectChanges();
+      },
+      error: (error) => {
+        console.error('Error consultando analisis IA:', error);
+        this.analisisPollingActivo = false;
+      }
+    });
+
+    // Primera consulta inmediata, sin esperar el primer intervalo.
+    this.reporteService.obtenerAnalisis(analysisId).pipe(takeUntil(this.destroy$)).subscribe({
+      next: (analisis) => {
+        this.analisisIA = analisis;
+        this.cdr.detectChanges();
+      },
+      error: (error) => console.error('Error consultando analisis IA:', error)
+    });
   }
 
   private createForm(): void {
@@ -123,6 +165,10 @@ export class DetalleReporteComponent implements OnInit, OnDestroy {
         });
         this.isLoading = false;
         this.cdr.detectChanges();
+
+        if (reporte.analysisId) {
+          this.iniciarPollingAnalisisIA(reporte.analysisId);
+        }
       },
       error: (error) => {
         console.error('Error cargando reporte:', error);

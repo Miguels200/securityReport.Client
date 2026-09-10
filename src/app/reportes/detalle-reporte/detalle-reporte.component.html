@@ -265,6 +265,35 @@
       </div>
     </div>
 
+    <!-- Análisis IA (clasificación de riesgo) -->
+    <mat-card class="plan-ia-section" *ngIf="analisisIA">
+      <h3>Análisis IA</h3>
+
+      <div *ngIf="analisisIA.status === 'Pending' || analisisIA.status === 'Processing'" class="plan-ia-loading">
+        <mat-spinner diameter="32"></mat-spinner>
+        <span>El análisis del reporte está en proceso...</span>
+      </div>
+
+      <div *ngIf="analisisIA.status === 'Failed'" class="plan-ia-error">
+        <mat-icon color="warn">error_outline</mat-icon>
+        <span>{{ analisisIA.mensajeError || 'No fue posible completar el análisis del reporte. Intente nuevamente o contacte al responsable del sistema.' }}</span>
+      </div>
+
+      <div *ngIf="analisisIA.status === 'Completed'" class="plan-ia-resultado">
+        <p><strong>Tipo de riesgo:</strong> {{ analisisIA.tipoRiesgo || 'No determinado' }}</p>
+        <p><strong>Nivel:</strong> {{ analisisIA.nivelRiesgo || 'No determinado' }}</p>
+        <p><strong>Prioridad:</strong> {{ analisisIA.prioridad || 'No determinada' }}</p>
+        <p><strong>Justificación:</strong> {{ analisisIA.justificacion || 'Sin justificación disponible' }}</p>
+        <div *ngIf="analisisIA.recomendaciones?.length">
+          <strong>Recomendaciones:</strong>
+          <ul>
+            <li *ngFor="let r of analisisIA.recomendaciones">{{ r }}</li>
+          </ul>
+        </div>
+        <p><strong>Estado del análisis:</strong> {{ analisisIA.status }}</p>
+      </div>
+    </mat-card>
+
     <!-- Plan de Acción IA -->
     <div class="plan-ia-section" *ngIf="canGenerarPlanIA || planAccionIA">
       <!-- Botón para generar -->

@@ -124,6 +124,29 @@ export interface Reporte {
   accionesCorrectivas?: string;
   imagenGeneral?: string; // URL o base64
   estado_sincronizacion?: 'PENDIENTE' | 'SINCRONIZADO' | 'ERROR';
+  /** Id del AnalisisIA de clasificacion de riesgo creado automaticamente al guardar el reporte. */
+  analysisId?: string;
+}
+
+/**
+ * Resultado de la clasificacion de riesgo mediante IA para un reporte (GET /api/analisis/{id}).
+ * Origen indica si realmente proviene de Azure OpenAI (unico caso valido para metricas de tesis)
+ * o de un mecanismo de continuidad (HEURISTIC/NULL_CLIENT) o de un fallo (ERROR).
+ */
+export interface AnalisisClasificacionIA {
+  analysisId: string;
+  reporteId: string;
+  status: 'Pending' | 'Processing' | 'Completed' | 'Failed';
+  tipoRiesgo: string | null;
+  nivelRiesgo: string | null;
+  prioridad: string | null;
+  justificacion: string | null;
+  recomendaciones: string[];
+  origen: 'AZURE_OPENAI' | 'HEURISTIC' | 'NULL_CLIENT' | 'ERROR' | null;
+  startedAt: string | null;
+  completedAt: string | null;
+  createdAt: string;
+  mensajeError: string | null;
 }
 
 /**
@@ -217,4 +240,6 @@ export interface PlanAccionIA {
   normativaAplicable: string[];
   disclaimer: string;
   generadoConIA: boolean;
+  /** Origen real del plan: solo AZURE_OPENAI proviene realmente del modelo de IA (ver reglas de tesis). */
+  origen?: 'AZURE_OPENAI' | 'HEURISTIC' | 'NULL_CLIENT' | 'ERROR';
 }
